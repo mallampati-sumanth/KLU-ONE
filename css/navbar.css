@@ -98,7 +98,6 @@ body.dark-theme .app-header { background: rgba(28, 26, 25, 0.92); }
   gap: var(--s-2);
   margin-left: auto;
 }
-.desktop-nav + .header-actions { margin-left: var(--s-2); }
 
 .apk-btn {
   display: inline-flex;
@@ -136,14 +135,22 @@ body.dark-theme .app-header { background: rgba(28, 26, 25, 0.92); }
 }
 .menu-btn:hover { background: var(--surface-2); }
 
-@media (max-width: 379px) {
-  .apk-btn .btn-label { display: none; }
-  .apk-btn { width: 44px; padding: 0; }
+/* Phones: compact header — short "APK" label, slightly smaller brand */
+@media (max-width: 1099px) {
+  .app-header .apk-btn { padding: 0 12px; gap: 6px; }
+  .app-header .apk-btn .btn-label { font-size: 0; }
+  .app-header .apk-btn .btn-label::after { content: "APK"; font-size: var(--fs-sm); }
+}
+@media (max-width: 359px) {
+  .app-header .apk-btn { width: 44px; padding: 0; }
+  .app-header .apk-btn .btn-label { display: none; }
   .brand__name { font-size: 1rem; }
+  .brand img { width: 30px; height: 30px; }
 }
 
 @media (min-width: 1100px) {
   .desktop-nav { display: flex; }
+  .desktop-nav + .header-actions { margin-left: var(--s-2); }
   .menu-btn { display: none; }
 }
 @media (min-width: 1240px) {
