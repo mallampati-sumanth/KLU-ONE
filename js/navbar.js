@@ -173,22 +173,29 @@
   }
 
   // ---- Live APK download count from GitHub Releases --------------------------
-  // Sums download_count of every .apk asset across all releases; cached for 1 hour.
+  // Shows PREVIOUS_DOWNLOADS (installs before the APK moved to GitHub Releases)
+  // plus download_count of every .apk asset across all releases; cached for 1 hour.
+  var PREVIOUS_DOWNLOADS = 1235;
+
   function initApkCount() {
     var targets = document.querySelectorAll('[data-apk-count]');
-    if (!targets.length || !window.fetch) return;
+    if (!targets.length) return;
     var KEY = 'kluone-apk-downloads';
     var TTL = 60 * 60 * 1000;
 
-    function render(total) {
-      if (!(total > 0)) return;
-      var text = total.toLocaleString('en-IN') + ' app download' + (total === 1 ? '' : 's');
+    function render(releaseDownloads) {
+      var total = PREVIOUS_DOWNLOADS + (releaseDownloads > 0 ? releaseDownloads : 0);
+      var text = total.toLocaleString('en-IN') + ' app downloads';
       targets.forEach(function (el) {
         el.innerHTML = '<i class="fas fa-circle-down" aria-hidden="true"></i> ';
         el.appendChild(document.createTextNode(text));
         el.hidden = false;
       });
     }
+
+    // Show the baseline straight away; refine once GitHub responds
+    render(0);
+    if (!window.fetch) return;
 
     try {
       var cached = JSON.parse(localStorage.getItem(KEY) || 'null');
