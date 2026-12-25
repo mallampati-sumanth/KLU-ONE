@@ -140,8 +140,7 @@ sw.js               Progressive web app service worker (network-first for pages/
 
 | File | Purpose |
 | --- | --- |
-| `js/navbar.js` | Drawer menu (focus handling, Escape to close), header scroll state, active links, APK download feedback + analytics |
-| `js/security.js` | Existing devtools/shortcut restrictions (loaded on every page) |
+| `js/navbar.js` | Drawer menu (focus handling, Escape to close), header scroll state, active links, APK download feedback, GA4 analytics events (`window.kluTrack`) |
 | `js/home.js` | Hero slider, updates feed, service worker registration |
 | `js/mess.js` | Hostel menu data, optional menu API fallback, day/meal selection |
 | `js/cabin.js` | Faculty/HOD data, HOD/faculty/quick search, department browse, recent searches |

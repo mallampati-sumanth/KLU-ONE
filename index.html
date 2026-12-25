@@ -104,7 +104,6 @@
       }
     });
   </script>
-  <script src="js/security.js"></script>
 </head>
 <body class="has-bottom-nav" data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -216,7 +215,7 @@
       </section>
 
       <!-- Latest updates (replaces the old marquee; same data/updates.json source) -->
-      <section class="updates" aria-labelledby="updates-title">
+      <section class="updates" id="updates" aria-labelledby="updates-title">
         <div class="updates__head">
           <span class="icon-chip" aria-hidden="true"><i class="fas fa-bullhorn"></i></span>
           <div>
@@ -241,7 +240,7 @@
         </div>
         <ul class="quick-grid">
           <li><a class="quick-item" href="pages/holidays.html"><span class="icon-chip"><i class="fas fa-calendar-days" aria-hidden="true"></i></span><strong>Timetable</strong></a></li>
-          <li><a class="quick-item" href="#important-links"><span class="icon-chip is-amber"><i class="fas fa-bullhorn" aria-hidden="true"></i></span><strong>Notices</strong></a></li>
+          <li><a class="quick-item" href="#updates"><span class="icon-chip is-amber"><i class="fas fa-bullhorn" aria-hidden="true"></i></span><strong>Notices</strong></a></li>
           <li><a class="quick-item" href="#services"><span class="icon-chip is-violet"><i class="fas fa-chart-column" aria-hidden="true"></i></span><strong>Results</strong></a></li>
           <li><a class="quick-item" href="#about"><span class="icon-chip is-green"><i class="fas fa-user" aria-hidden="true"></i></span><strong>Profile</strong></a></li>
           <li><a class="quick-item" href="#contact"><span class="icon-chip is-blue"><i class="fas fa-gear" aria-hidden="true"></i></span><strong>Settings</strong></a></li>
@@ -370,77 +369,18 @@
         </div>
       </section>
 
-      <!-- Important links -->
-      <section class="section" id="important-links" aria-labelledby="links-title">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Need more?</span>
-            <h2 id="links-title">Important links</h2>
-            <p>Useful destinations beyond the main services.</p>
-          </div>
-        </div>
-        <div class="grid grid-4">
-          <div class="panel link-group">
-            <h3>Academic</h3>
-            <ul>
-              <li><a href="pages/holidays.html">Academic Calendar <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Curriculum <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Examination Schedule <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Results <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-            </ul>
-          </div>
-          <div class="panel link-group">
-            <h3>Quick Services</h3>
-            <ul>
-              <li><a href="#">Campus WiFi <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Print Services <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">ID Card Services <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Cafeteria Menu <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-            </ul>
-          </div>
-          <div class="panel link-group">
-            <h3>Student Wellness</h3>
-            <ul>
-              <li><a href="#">Fitness Center <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Health Services <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Counseling <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Recreation <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-            </ul>
-          </div>
-          <div class="panel link-group">
-            <h3>Innovation Hub</h3>
-            <ul>
-              <li><a href="#">Startup Incubator <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Coding Labs <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">AI Research <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-              <li><a href="#">Innovation Labs <i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
 
-      <!-- Contact -->
+      <!-- Feedback -->
       <section class="section contact panel" id="contact" aria-labelledby="contact-title">
         <div class="contact__copy">
           <span class="eyebrow">Get in touch</span>
           <h2 id="contact-title">Have an idea for KLU ONE?</h2>
-          <p>Send a message or suggest a feature that would make student life easier.</p>
+          <p>Suggest a feature or report wrong data (a cabin, menu or bus timing) &mdash; it helps every KLU student.</p>
         </div>
-        <form class="contact__form">
-          <div class="field">
-            <label for="contactName">Your name</label>
-            <input class="input" id="contactName" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="contactEmail">Your email</label>
-            <input class="input" id="contactEmail" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="contactMessage">Your message</label>
-            <textarea class="textarea" id="contactMessage" rows="4" required></textarea>
-          </div>
-          <button class="btn btn-primary btn-block" type="submit">Send message <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-        </form>
+        <div class="contact__actions">
+          <a class="btn btn-primary" href="https://github.com/mallampati-sumanth/klu-one/issues/new" target="_blank" rel="noopener noreferrer"><i class="fas fa-lightbulb" aria-hidden="true"></i> Suggest a feature<span class="sr-only"> (opens GitHub in a new tab)</span></a>
+          <a class="btn btn-secondary" href="https://github.com/mallampati-sumanth/klu-one/issues" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View suggestions<span class="sr-only"> (opens GitHub in a new tab)</span></a>
+        </div>
       </section>
 
     </div>

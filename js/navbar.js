@@ -78,14 +78,10 @@
       update();
     }
 
-    // ---- APK download feedback + analytics (delegated, one handler) -------
+    // ---- APK download feedback (analytics is handled in initAnalytics) ---
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('.apk-btn');
       if (!btn) return;
-
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'apk_download', { event_category: 'engagement', event_label: 'KLU ONE APK' });
-      }
 
       if (btn.classList.contains('downloading') || btn.classList.contains('download-done')) return;
 
@@ -121,6 +117,62 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  // ---- Analytics: GA4 events for feature usage (one delegated listener) -----
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, Object.assign({ page: document.body.getAttribute('data-page') || '' }, params || {}));
+  }
+  window.kluTrack = track;
+
+  function initAnalytics() {
+    var CALCULATORS = {
+      calculateSGPA: 'sgpa', calculateCGPA: 'cgpa', calculatePercentage: 'cgpa_to_percent',
+      calculateTracker: 'attendance_planner', calculatePasteAttendance: 'erp_paste'
+    };
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var el;
+
+      if ((el = t.closest('.apk-btn'))) {
+        // event_label kept from the original event so existing GA reports continue
+        var where = el.closest('.app-header') ? 'header' : el.closest('.drawer') ? 'menu' : el.closest('.apk-cta') ? 'home_banner' : el.closest('.hero') ? 'home_hero' : 'other';
+        track('apk_download', { event_category: 'engagement', event_label: 'KLU ONE APK', location: where });
+        return;
+      }
+      if ((el = t.closest('a[href*="newerp.kluniversity.in"], a[href*="lms.kluniversity.in"], a[href*="academics.klef.in"]'))) {
+        var portal = /newerp/.test(el.href) ? 'erp' : /lms\./.test(el.href) ? 'lms' : 'academics';
+        track('portal_click', { portal: portal, location: el.closest('.bottom-nav') ? 'bottom_nav' : el.closest('.desktop-nav') ? 'header' : el.closest('.drawer') ? 'menu' : 'page' });
+        return;
+      }
+      if ((el = t.closest('button[id]')) && CALCULATORS[el.id]) { track('calculator_used', { calculator: CALCULATORS[el.id] }); return; }
+      if ((el = t.closest('#addSubject, #removeSubject'))) { track('sgpa_subject_' + (el.id === 'addSubject' ? 'add' : 'remove')); return; }
+
+      if (t.closest('#hodSearchBtn')) { track('cabin_search', { method: 'hod' }); return; }
+      if (t.closest('#facultySearchBtn')) { track('cabin_search', { method: 'faculty' }); return; }
+      if (t.closest('#quickSearchSuggestions .suggestion-item')) { track('cabin_search', { method: 'quick' }); return; }
+      if ((el = t.closest('#deptChips .chip'))) { track('cabin_department_browse', { department: el.dataset.dept }); return; }
+      if (t.closest('#deptBrowse .faculty-row')) { track('cabin_search', { method: 'department_list' }); return; }
+
+      if ((el = t.closest('.hostel-card'))) { track('mess_menu_view', { hostel: el.dataset.hostel }); return; }
+      if ((el = t.closest('.day-button'))) { track('mess_day_select', { day: el.dataset.day }); return; }
+
+      if ((el = t.closest('#shiftsList [data-shift], #searchResults [data-shift]'))) { track('transport_route_view', { shift: el.dataset.shift, from: el.closest('#searchResults') ? 'stop_search' : 'list' }); return; }
+
+      if ((el = t.closest('#placeFilters [data-place]'))) { track('map_category', { category: el.dataset.place }); return; }
+      if (t.closest('#directionsLink')) { track('map_directions', { from: 'button' }); return; }
+      if (t.closest('#locateBtn')) { track('map_directions', { from: 'my_location' }); return; }
+
+      if ((el = t.closest('[data-type-filter], [data-status-filter]'))) { track('holiday_filter', { filter: el.dataset.typeFilter || el.dataset.statusFilter }); return; }
+    }, true); // capture phase: page scripts call stopPropagation on some buttons (e.g. mess hostel cards)
+
+    // LTPS attendance uses a form submit rather than a button id
+    document.addEventListener('submit', function (e) {
+      if (e.target.id === 'form') track('calculator_used', { calculator: 'ltps_attendance' });
+    });
+  }
+
+  function boot() { init(); initAnalytics(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

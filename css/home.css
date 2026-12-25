@@ -292,27 +292,10 @@
 .achievements span { font-size: var(--fs-xs); color: var(--text-2); }
 @media (min-width: 900px) { .university { grid-template-columns: 1fr 1.1fr; gap: var(--s-8); } }
 
-/* Important links ----------------------------------------------------------- */
-.link-group h3 { font-size: var(--fs-base); margin-bottom: var(--s-2); }
-.link-group ul { list-style: none; margin: 0; padding: 0; }
-.link-group a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  color: var(--text-2);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  border-bottom: 1px solid var(--border);
-}
-.link-group li:last-child a { border-bottom: 0; }
-.link-group a i { font-size: 0.7rem; color: var(--text-3); }
-.link-group a:hover { color: var(--brand); }
-.link-group a:hover i { color: var(--brand); }
-
 /* Contact ----------------------------------------------------------------- */
 .contact { display: grid; gap: var(--s-5); }
 .contact__copy h2 { font-size: var(--fs-xl); margin-bottom: var(--s-2); }
 .contact__copy p { color: var(--text-2); }
-.contact__form .btn { margin-top: var(--s-4); }
-@media (min-width: 900px) { .contact { grid-template-columns: 1fr 1.2fr; gap: var(--s-10); align-items: start; } }
+.contact__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); align-self: center; }
+@media (max-width: 479px) { .contact__actions .btn { flex: 1 1 100%; } }
+@media (min-width: 900px) { .contact { grid-template-columns: 1fr auto; gap: var(--s-10); align-items: center; } }
