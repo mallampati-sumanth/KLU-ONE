@@ -1,4 +1,4 @@
-
+// Faculty cabin finder: faculty/HOD data and search logic.
         // Complete Faculty Data from PDF
         const facultyData = {
             "ECE": [
@@ -622,7 +622,7 @@
             // Initialize the application
             function initApp() {
                 // Set current year in footer
-                currentYear.textContent = new Date().getFullYear();
+                if (currentYear) currentYear.textContent = new Date().getFullYear();
                 
                 // Check for saved theme preference
                 checkThemePreference();
@@ -720,8 +720,10 @@
                 tabs.forEach(tab => {
                     if (tab.getAttribute('data-tab') === tabId) {
                         tab.classList.add('active');
+                        tab.setAttribute('aria-selected', 'true');
                     } else {
                         tab.classList.remove('active');
+                        tab.setAttribute('aria-selected', 'false');
                     }
                 });
                 
@@ -752,6 +754,7 @@
                 if (quickSearchResults) quickSearchResults.innerHTML = '';
                 if (quickSearchSuggestions) quickSearchSuggestions.classList.remove('show');
                 if (quickSearchInput) quickSearchInput.value = '';
+                clearDeptBrowse();
             }
 
             // Handle department change
@@ -985,6 +988,14 @@
                     <div class="info-label">Room Number</div>
                     <div class="info-value">${faculty.room}</div>
                 `;
+
+                // Designation info
+                const designationInfo = document.createElement('div');
+                designationInfo.className = 'info-item';
+                designationInfo.innerHTML = `
+                    <div class="info-label">Designation</div>
+                    <div class="info-value">${faculty.designation || 'Faculty'}</div>
+                `;
                 
                 // Cabin info
                 const cabinInfo = document.createElement('div');
@@ -996,6 +1007,7 @@
                 
                 // Append all elements
                 cardInfo.appendChild(deptInfo);
+                cardInfo.appendChild(designationInfo);
                 cardInfo.appendChild(empIdInfo);
                 cardInfo.appendChild(roomInfo);
                 cardInfo.appendChild(cabinInfo);
@@ -1121,8 +1133,8 @@
                     let icon = search.type === 'hod' ? 'user-tie' : 'users';
                     
                     searchTag.innerHTML = `
-                        <i class="fas fa-${icon}"></i>
-                        <span>${search.term}</span>
+                        <i class="fas fa-${icon}" aria-hidden="true"></i>
+                        <span>${escapeHTML(search.term)}</span>
                     `;
                     
                     // Add click event to re-run the search
@@ -1258,7 +1270,7 @@
                     quickSearchSuggestions.innerHTML = `
                         <div class="no-results">
                             <i class="fas fa-search"></i>
-                            <p>No faculty found matching "<strong>${query}</strong>"</p>
+                            <p>No faculty found matching "<strong>${escapeHTML(query)}</strong>"</p>
                         </div>
                     `;
                     quickSearchSuggestions.classList.add('show');
@@ -1487,5 +1499,108 @@
                     }
                 });
             }
+
+            // ===== DEPARTMENT CHIPS & BROWSE LIST =====
+            const deptChips = document.getElementById('deptChips');
+            const deptBrowse = document.getElementById('deptBrowse');
+            const clearRecentBtn = document.getElementById('clearRecentBtn');
+
+            // Escape text before inserting user-controlled values into HTML
+            function escapeHTML(value) {
+                return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+            }
+
+            function clearDeptBrowse() {
+                if (deptBrowse) deptBrowse.innerHTML = '';
+                if (deptChips) deptChips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+            }
+
+            // Render every faculty member of a department as tappable rows (filtered by the name box)
+            function renderDeptBrowse(dept) {
+                if (!deptBrowse) return;
+                const list = facultyData[dept] || [];
+                const filter = facultySearchInput.value.trim().toLowerCase();
+                const rows = filter ? list.filter(f => f.name.toLowerCase().includes(filter)) : list;
+
+                if (deptChips) {
+                    deptChips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.dept === dept ? 'true' : 'false'));
+                }
+
+                if (rows.length === 0) {
+                    deptBrowse.innerHTML = `<div class="empty-state"><i class="fas fa-user-slash" aria-hidden="true"></i><strong>No matches in ${escapeHTML(dept)}</strong><span>Try a shorter part of the name.</span></div>`;
+                    return;
+                }
+
+                deptBrowse.innerHTML = `
+                    <div class="dept-browse__head">
+                        <h3>${escapeHTML(dept)}</h3>
+                        <span class="badge">${rows.length} of ${list.length} faculty</span>
+                    </div>
+                    <ul class="faculty-list" role="list"></ul>`;
+                const ul = deptBrowse.querySelector('.faculty-list');
+                rows.forEach(faculty => {
+                    const li = document.createElement('li');
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'faculty-row';
+                    btn.innerHTML = `
+                        <span class="suggestion-avatar" aria-hidden="true">${escapeHTML(getInitials(faculty.name))}</span>
+                        <span class="faculty-row__main">
+                            <span class="faculty-row__name">${escapeHTML(faculty.name)}</span>
+                            <span class="faculty-row__meta">${escapeHTML(faculty.designation || 'Faculty')}${faculty.room ? ' &middot; Room ' + escapeHTML(faculty.room) : ''}</span>
+                        </span>
+                        <span class="suggestion-cabin">${escapeHTML(faculty.cabin || faculty.room || 'N/A')}</span>`;
+                    btn.addEventListener('click', () => selectFaculty({ ...faculty, dept }));
+                    li.appendChild(btn);
+                    ul.appendChild(li);
+                });
+            }
+
+            if (deptChips) {
+                Object.keys(facultyData).forEach(dept => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'chip';
+                    chip.dataset.dept = dept;
+                    chip.setAttribute('aria-pressed', 'false');
+                    chip.innerHTML = `${escapeHTML(dept)} <span class="count">${facultyData[dept].length}</span>`;
+                    deptChips.appendChild(chip);
+                });
+                deptChips.addEventListener('click', (e) => {
+                    const chip = e.target.closest('.chip');
+                    if (!chip) return;
+                    switchTab('faculty');
+                    deptSelect.value = chip.dataset.dept;
+                    handleDepartmentChange();
+                    renderDeptBrowse(chip.dataset.dept);
+                    const panel = document.getElementById('faculty-tab');
+                    if (panel && window.innerWidth < 1024) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+
+            // Browse list follows the department select and narrows as the user types
+            deptSelect.addEventListener('change', () => renderDeptBrowse(deptSelect.value));
+            facultySearchInput.addEventListener('input', () => { if (deptSelect.value) renderDeptBrowse(deptSelect.value); });
+
+            if (clearRecentBtn) {
+                clearRecentBtn.addEventListener('click', () => {
+                    localStorage.removeItem('recentSearches');
+                    loadRecentSearches();
+                });
+            }
+
+            // Move focus into the details dialog when it opens, and back when it closes
+            const facultyModalEl = document.getElementById('facultyModal');
+            let modalReturnFocus = null;
+            if (facultyModalEl && modalCloseBtn) {
+                new MutationObserver(() => {
+                    if (facultyModalEl.classList.contains('active')) {
+                        modalReturnFocus = document.activeElement;
+                        modalCloseBtn.focus();
+                    } else if (modalReturnFocus && document.contains(modalReturnFocus)) {
+                        modalReturnFocus.focus();
+                        modalReturnFocus = null;
+                    }
+                }).observe(facultyModalEl, { attributes: true, attributeFilter: ['class'] });
+            }
         });
-    

@@ -2,7 +2,7 @@
 
 > 🚀 *One Platform. Everything KLU Students Need.*
 
-![Made for Students](https://img.shields.io/badge/Users-3000%2B-success?style=for-the-badge)
+![Made for Students](https://img.shields.io/badge/Users-10K%2B-success?style=for-the-badge)
 ![SEO Reach](https://img.shields.io/badge/Impressions-400K%2B-blue?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Live-brightgreen?style=for-the-badge)
 ![Open Source](https://img.shields.io/badge/Open%20for-Collaboration-orange?style=for-the-badge)
@@ -19,7 +19,7 @@
 
 ## 📊 **🔥 Real Impact (Not Just a Project)**
 
-- 👨‍🎓 **3,000+ Active Users**
+- 👨‍🎓 **10,000+ Students Using KLU ONE**
 - 🌐 **400,000+ SEO Impressions**
 - 📈 Growing adoption across campus
 - 💼 Solving real student problems daily
@@ -112,3 +112,49 @@ cd KLU-ONE
 
 # Run locally
 Open index.html in your browser
+```
+
+## Project Structure
+
+```text
+index.html          Home dashboard
+pages/              Mess, cabin, calculator, transport, map, holidays, and login pages
+css/                Shared and page-specific stylesheets
+js/                 Shared and page-specific scripts
+assets/images/      Logos and image assets
+assets/downloads/   Android APK downloads
+data/               Dynamic JSON data (data/updates.json feeds "Latest updates" on the home page)
+admin/              Decap CMS configuration
+sw.js               Progressive web app service worker (network-first for pages/CSS/JS, cache-first for images)
+```
+
+### Styles
+
+| File | Purpose |
+| --- | --- |
+| `css/styles.css` | Design system: colour, spacing, radius, shadow and type tokens; base elements; buttons, chips, inputs, badges, empty states; optional `body.dark-theme` tokens |
+| `css/navbar.css` | App shell shared by every page: sticky header, desktop nav, mobile drawer, mobile bottom navigation, footer |
+| `css/home.css`, `mess.css`, `cabin.css`, `calculator.css`, `holidays.css`, `map.css`, `transport.css`, `login.css` | Page-specific layout |
+
+### Scripts
+
+| File | Purpose |
+| --- | --- |
+| `js/navbar.js` | Drawer menu (focus handling, Escape to close), header scroll state, active links, APK download feedback + analytics |
+| `js/security.js` | Existing devtools/shortcut restrictions (loaded on every page) |
+| `js/home.js` | Hero slider, updates feed, service worker registration |
+| `js/mess.js` | Hostel menu data, optional menu API fallback, day/meal selection |
+| `js/cabin.js` | Faculty/HOD data, HOD/faculty/quick search, department browse, recent searches |
+| `js/calculator.js` | LTPS attendance, SGPA (add/remove subjects), CGPA, CGPA-to-%, ERP paste parser, attendance planner |
+| `js/transport.js` | Shift/route/stop data, filters, stop search, route timeline |
+| `js/holidays.js` | Upcoming/past status, next holiday, search and filters |
+| `js/map.js` | Map categories, directions, "from my location" |
+| `js/login.js` | Sign in / create account forms |
+
+### Layout breakpoints
+
+- **< 769px:** mobile layout with bottom navigation (Home, Mess, Cabin, Calculator, Map) and the menu drawer
+- **769–1099px:** tablet layout, menu drawer, multi-column content
+- **≥ 1100px:** full desktop navigation; content centred in a 1240px container
+
+Every page shares the same header, drawer, bottom navigation and footer markup. When you add a page, copy that shell from an existing page and set `data-page` on `<body>` and `aria-current="page"` on the matching links.

@@ -1,0 +1,79 @@
+/* Login / sign up */
+
+.auth .shell { display: flex; justify-content: center; }
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--s-6) var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+}
+@media (min-width: 600px) { .auth-card { padding: var(--s-8); margin-top: var(--s-6); } }
+
+.auth-brand { text-align: center; margin-bottom: var(--s-5); }
+.auth-brand img { width: 48px; height: 48px; margin: 0 auto var(--s-3); border-radius: 14px; }
+.auth-brand h1 { font-size: var(--fs-xl); }
+.auth-brand p { color: var(--text-2); font-size: var(--fs-sm); margin-top: 4px; }
+
+.auth-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.auth-switch button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.auth-switch button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+
+/* login.js toggles .right-panel-active on #container to show the sign-up form */
+.sign-up-container { display: none; }
+.auth-card.right-panel-active .sign-up-container { display: block; }
+.auth-card.right-panel-active .sign-in-container { display: none; }
+
+.form-container form { display: flex; flex-direction: column; }
+.form-container .btn[type="submit"] { margin-top: var(--s-2); }
+
+.password-field { position: relative; }
+.password-field .input { padding-right: 52px; }
+.password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-3);
+}
+.password-toggle:hover { color: var(--text); background: var(--surface-2); }
+
+.form-status:empty { display: none; }
+.form-status {
+  margin-top: var(--s-4);
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.form-status.is-error { background: var(--danger-bg); color: var(--danger); }
+.form-status.is-success { background: var(--success-bg); color: var(--success); }
+
+.field .field-error { margin-top: 2px; }
+.home-btn { margin-top: var(--s-4); }

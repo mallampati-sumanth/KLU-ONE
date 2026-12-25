@@ -1,0 +1,41 @@
+/* Campus map */
+
+.map-layout { display: grid; gap: var(--s-4); align-items: start; }
+@media (min-width: 1024px) {
+  .map-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-6); }
+  .map-controls { position: sticky; top: calc(var(--sticky-top) + var(--s-6)); }
+}
+
+.map-card {
+  padding: var(--s-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-sm);
+}
+.map-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface-3);
+  height: clamp(320px, 58vh, 720px);
+}
+@media (orientation: landscape) and (max-height: 500px) { .map-frame { height: 72vh; } }
+.map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-loading { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.map-caption { display: flex; align-items: center; gap: 8px; padding: var(--s-3) var(--s-2) var(--s-1); font-size: var(--fs-sm); color: var(--text-2); }
+.map-caption i { color: var(--brand); }
+.map-caption strong { color: var(--text); }
+
+.map-controls { display: grid; gap: var(--s-4); }
+.panel-title { font-size: var(--fs-md); margin-bottom: var(--s-3); }
+.panel-hint { font-size: var(--fs-sm); color: var(--text-2); margin: calc(-1 * var(--s-2)) 0 var(--s-3); }
+.panel-hint--small { font-size: var(--fs-xs); color: var(--text-3); margin: var(--s-3) 0 0; }
+.map-actions { display: grid; gap: var(--s-2); }
+.map-status:empty { display: none; }
+.map-status { margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--text-2); }
+.spinner--btn { width: 16px; height: 16px; border-width: 2px; border-color: rgba(0, 0, 0, 0.12); border-top-color: currentColor; }
+
+.map-link__body { flex: 1; display: flex; flex-direction: column; }
+.map-link__body small { color: var(--text-2); font-size: var(--fs-sm); }
+.map-link > i:last-child { color: var(--text-3); font-size: 0.8rem; }

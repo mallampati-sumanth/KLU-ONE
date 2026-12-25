@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KLU ONE Login | Student Access</title>
+  <meta name="description" content="Sign in to KLU ONE to access your personalised KL University student dashboard.">
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="google2ba0c9b2d74a181f" />
+  <meta name="google-site-verification" content="googleb4738ddb2ebfef64" />
+  <link rel="canonical" href="https://mallampati-sumanth.github.io/KLU-ONE/pages/login.html" />
+  <meta name="robots" content="noindex, follow">
+  <meta name="author" content="Mallampati Sumanth">
+  <meta name="application-name" content="KLU ONE">
+  <meta name="apple-mobile-web-app-title" content="KLU ONE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KLU ONE">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="KLU ONE Login | Student Access">
+  <meta property="og:description" content="Sign in to KLU ONE to access your personalised KL University student dashboard.">
+  <meta property="og:url" content="https://mallampati-sumanth.github.io/KLU-ONE/pages/login.html">
+  <meta property="og:image" content="https://mallampati-sumanth.github.io/KLU-ONE/assets/images/kluone-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KLU ONE – KL University student app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KLU ONE Login | Student Access">
+  <meta name="twitter:description" content="Sign in to KLU ONE to access your personalised KL University student dashboard.">
+  <meta name="twitter:image" content="https://mallampati-sumanth.github.io/KLU-ONE/assets/images/kluone-og.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/png" href="../assets/images/kluonelogo">
+  <link rel="apple-touch-icon" href="../assets/images/kluonelogo">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/login.css">
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PEFZ2SXYCM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PEFZ2SXYCM', {
+      'send_page_view': true,
+      'cookie_flags': 'SameSite=None;Secure',
+      'linker': {
+        'domains': ['mallampati-sumanth.github.io', 'kluone.netlify.app']
+      }
+    });
+  </script>
+  <script src="../js/security.js"></script>
+</head>
+<body class="has-bottom-nav" data-page="login">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="shell app-header__inner">
+      <a class="brand" href="../index.html" aria-label="KLU ONE home">
+        <img src="../assets/images/kluonelogo" alt="" width="34" height="34">
+        <span class="brand__name">KLU <strong>ONE</strong></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="https://newerp.kluniversity.in/" data-nav="erp" target="_blank" rel="noopener noreferrer">ERP <i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://lms.kluniversity.in/login/index.php" data-nav="lms" target="_blank" rel="noopener noreferrer">LMS <i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://academics.klef.in/klef" data-nav="academics" target="_blank" rel="noopener noreferrer">Academics <i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+        <a href="../pages/mess.html" data-nav="mess">Mess</a>
+        <a href="../pages/cabin.html" data-nav="cabin">Cabin</a>
+        <a href="../pages/calculator.html" data-nav="calculator">Calculator</a>
+        <a href="../pages/holidays.html" data-nav="holidays">Holidays</a>
+        <a href="../pages/map.html" data-nav="map">Map</a>
+        <a href="../pages/transport.html" data-nav="transport">Transport</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="apk-btn" href="../assets/downloads/KLU-ONE.apk" download>
+          <i class="fas fa-download" aria-hidden="true"></i>
+          <span class="btn-label">Get APK</span>
+        </a>
+        <button class="menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="mobileMenu" aria-label="Menu" aria-hidden="true">
+    <div class="drawer__head">
+      <a class="brand" href="../index.html" aria-label="KLU ONE home">
+        <img src="../assets/images/kluonelogo" alt="" width="34" height="34">
+        <span class="brand__name">KLU <strong>ONE</strong></span>
+      </a>
+      <button class="icon-btn" id="mobileMenuClose" type="button" aria-label="Close menu">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="drawer__label">Campus</p>
+    <nav class="drawer-nav" aria-label="Campus pages">
+      <a href="../index.html" data-nav="home"><i class="fas fa-house" aria-hidden="true"></i>Home</a>
+      <a href="../pages/mess.html" data-nav="mess"><i class="fas fa-utensils" aria-hidden="true"></i>Mess</a>
+      <a href="../pages/cabin.html" data-nav="cabin"><i class="fas fa-door-open" aria-hidden="true"></i>Cabin</a>
+      <a href="../pages/calculator.html" data-nav="calculator"><i class="fas fa-calculator" aria-hidden="true"></i>Calculator</a>
+      <a href="../pages/holidays.html" data-nav="holidays"><i class="fas fa-calendar-days" aria-hidden="true"></i>Holidays</a>
+      <a href="../pages/map.html" data-nav="map"><i class="fas fa-map-location-dot" aria-hidden="true"></i>Map</a>
+      <a href="../pages/transport.html" data-nav="transport"><i class="fas fa-bus" aria-hidden="true"></i>Transport</a>
+    </nav>
+    <p class="drawer__label">University portals</p>
+    <nav class="drawer-nav" aria-label="University portals">
+      <a href="https://newerp.kluniversity.in/" data-nav="erp" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-graduate" aria-hidden="true"></i>ERP<i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+      <a href="https://lms.kluniversity.in/login/index.php" data-nav="lms" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open" aria-hidden="true"></i>LMS<i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+      <a href="https://academics.klef.in/klef" data-nav="academics" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Academics<i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+    </nav>
+    <div class="drawer__cta">
+      <a class="apk-btn" href="../assets/downloads/KLU-ONE.apk" download>
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span class="btn-label">Download Android APK</span>
+      </a>
+    </div>
+  </aside>
+
+  <main id="main" class="app-main auth">
+    <div class="shell">
+      <div class="auth-card container" id="container">
+        <div class="auth-brand">
+          <img src="../assets/images/kluonelogo" alt="" width="48" height="48">
+          <h1>Welcome to KLU ONE</h1>
+          <p>Sign in to your personalised student dashboard.</p>
+        </div>
+
+        <div class="auth-switch" role="tablist" aria-label="Account">
+          <button class="ghost" id="signIn" type="button" role="tab" aria-selected="true" aria-controls="signInPanel">Sign in</button>
+          <button class="ghost" id="signUp" type="button" role="tab" aria-selected="false" aria-controls="signUpPanel">Create account</button>
+        </div>
+
+        <!-- Sign in -->
+        <div class="form-container sign-in-container" id="signInPanel" role="tabpanel" aria-labelledby="signIn">
+          <form novalidate>
+            <div class="field">
+              <label for="signinEmail">Email</label>
+              <input class="input" id="signinEmail" type="email" name="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="field">
+              <label for="signinPassword">Password</label>
+              <div class="password-field">
+                <input class="input" id="signinPassword" type="password" name="password" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" aria-label="Show password" aria-controls="signinPassword" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+          </form>
+        </div>
+
+        <!-- Create account -->
+        <div class="form-container sign-up-container" id="signUpPanel" role="tabpanel" aria-labelledby="signUp">
+          <form novalidate>
+            <div class="field">
+              <label for="signupName">Name</label>
+              <input class="input" id="signupName" type="text" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="signupEmail">Email</label>
+              <input class="input" id="signupEmail" type="email" name="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="field">
+              <label for="signupPassword">Password</label>
+              <div class="password-field">
+                <input class="input" id="signupPassword" type="password" name="password" autocomplete="new-password" minlength="6" required aria-describedby="signupPasswordHint">
+                <button class="password-toggle" type="button" aria-label="Show password" aria-controls="signupPassword" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+              </div>
+              <span class="field-hint" id="signupPasswordHint">At least 6 characters.</span>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <button class="btn btn-primary btn-block" type="submit">Create account</button>
+          </form>
+        </div>
+
+        <a class="btn btn-ghost btn-block home-btn" href="../index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="../index.html" aria-label="KLU ONE home">
+            <img src="../assets/images/kluonelogo" alt="" width="34" height="34" loading="lazy">
+            <span class="brand__name">KLU <strong>ONE</strong></span>
+          </a>
+          <p>The essential toolkit for KL University students &mdash; mess menus, cabins, calculators, transport and more, in one place.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Campus</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/mess.html">Mess Menu</a></li>
+            <li><a href="../pages/cabin.html">Faculty Cabins</a></li>
+            <li><a href="../pages/calculator.html">GPA Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="../pages/holidays.html">Holidays</a></li>
+            <li><a href="../pages/map.html">Campus Map</a></li>
+            <li><a href="../pages/transport.html">Transport</a></li>
+            <li><a href="../assets/downloads/KLU-ONE.apk" download>Android App</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Portals</h2>
+          <ul>
+            <li><a href="https://newerp.kluniversity.in/" target="_blank" rel="noopener noreferrer">ERP</a></li>
+            <li><a href="https://lms.kluniversity.in/login/index.php" target="_blank" rel="noopener noreferrer">LMS</a></li>
+            <li><a href="https://academics.klef.in/klef" target="_blank" rel="noopener noreferrer">Academics</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024&ndash;2026 <strong>KLU ONE</strong> &middot; Evolved in 2024 &bull; Solving for students &bull; Open to ideas</p>
+        <p>Built by <strong>Mallampati Sumanth</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <a href="https://newerp.kluniversity.in/" data-nav="erp" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-graduate" aria-hidden="true"></i><span>ERP</span><span class="sr-only"> (opens in new tab)</span></a>
+    <a href="https://lms.kluniversity.in/login/index.php" data-nav="lms" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open" aria-hidden="true"></i><span>LMS</span><span class="sr-only"> (opens in new tab)</span></a>
+    <a href="../index.html" data-nav="home"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a href="../pages/cabin.html" data-nav="cabin"><i class="fas fa-door-open" aria-hidden="true"></i><span>Cabin</span></a>
+    <a href="../pages/calculator.html" data-nav="calculator"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculator</span></a>
+  </nav>
+
+  <script src="../js/navbar.js" defer></script>
+  <script src="../js/login.js" defer></script>
+</body>
+</html>

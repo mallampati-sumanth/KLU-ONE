@@ -1,4 +1,4 @@
-const CACHE_NAME = 'klu-one-v1';
+const CACHE_NAME = 'klu-one-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -16,6 +16,14 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function cacheResponse(request, response) {
+  if (response.ok || response.type === 'opaque') {
+    const responseToCache = response.clone();
+    caches.open(CACHE_NAME).then((cache) => cache.put(request, responseToCache));
+  }
+  return response;
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
@@ -24,17 +32,28 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Large downloads go straight to the network and are never cached
+  if (url.pathname.endsWith('.apk')) {
+    return;
+  }
+
+  // Pages, styles, scripts and data: network first so updates appear immediately, cache as offline fallback
+  const sameOrigin = url.origin === self.location.origin;
+  const isAppShell = request.mode === 'navigate' || (sameOrigin && /\.(html|css|js|json)$/.test(url.pathname));
+  if (isAppShell) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => cacheResponse(request, response))
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Everything else (images, fonts, icons): cache first
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       if (cachedResponse) return cachedResponse;
-
-      return fetch(request).then((response) => {
-        if (response.ok || response.type === 'opaque') {
-          const responseToCache = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, responseToCache));
-        }
-        return response;
-      });
+      return fetch(request).then((response) => cacheResponse(request, response));
     })
   );
 });

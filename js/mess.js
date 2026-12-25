@@ -1,1088 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ONE MESS - KLU Hostels</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root {
-            --klu-red: #d22630;
-            --klu-dark-red: #b01e27;
-            --light-gray: #f8f9fa;
-            --dark-gray: #333;
-            --white: #fff;
-            --accent-color: #ffcc00;
-            --transition-speed: 0.4s;
-            --page-transition: 0.6s;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--light-gray);
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header Styles with Animation */
-        header {
-            background-color: var(--white);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            transition: all var(--transition-speed);
-        }
-
-        header.scrolled {
-            padding: 5px 0;
-            box-shadow: 0 4px 30px rgba(210, 38, 48, 0.2);
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 50px;
-            margin-right: 15px;
-            transition: transform var(--transition-speed);
-        }
-
-        .logo:hover img {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .logo h1 {
-            color: var(--klu-red);
-            font-size: 28px;
-            font-weight: 700;
-            position: relative;
-        }
-
-        .logo h1::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 3px;
-            background-color: var(--klu-red);
-            transition: width var(--transition-speed);
-        }
-
-        .logo:hover h1::after {
-            width: 100%;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark-gray);
-            margin-left: 25px;
-            font-size: 18px;
-            position: relative;
-            transition: color var(--transition-speed);
-            padding: 5px 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--klu-red);
-            transition: width var(--transition-speed);
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--klu-red);
-        }
-
-        .nav-links a:hover::after, .nav-links a.active::after {
-            width: 100%;
-        }
-
-        /* Page System */
-        .page {
-            min-height: 80vh;
-            width: 100%;
-            position: absolute;
-            top: 0;
-            left: 0;
-            padding-top: 80px; /* Account for header */
-            transition: transform var(--page-transition) ease-in-out, opacity var(--page-transition) ease-in-out;
-        }
-
-        .page.active {
-            transform: translateX(0);
-            opacity: 1;
-            z-index: 1;
-        }
-
-        .page.inactive {
-            transform: translateX(100%);
-            opacity: 0;
-            z-index: 0;
-        }
-
-        /* Hostel Selection Page */
-        #hostel-selection-page {
-            background-color: var(--light-gray);
-        }
-
-        /* Menu Page */
-        #menu-page {
-            background-color: var(--light-gray);
-        }
-
-        /* Main Content Styles */
-        .main-content {
-            padding: 40px 0;
-        }
-
-        .welcome-message {
-            text-align: center;
-            margin: 30px 0 50px;
-            animation: fadeIn 1s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .welcome-message h2 {
-            font-size: 36px;
-            color: var(--klu-red);
-            margin-bottom: 15px;
-        }
-
-        .welcome-message p {
-            font-size: 18px;
-            color: var(--dark-gray);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .date-display {
-            background: linear-gradient(135deg, var(--klu-red), var(--klu-dark-red));
-            color: var(--white);
-            padding: 12px 25px;
-            border-radius: 30px;
-            display: inline-block;
-            margin-bottom: 30px;
-            font-weight: 500;
-            box-shadow: 0 4px 15px rgba(210, 38, 48, 0.3);
-            transition: transform var(--transition-speed);
-        }
-
-        .date-display:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(210, 38, 48, 0.4);
-        }
-
-        /* Section Title Animation */
-        .section-title {
-            font-size: 28px;
-            color: var(--dark-gray);
-            margin-bottom: 25px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--klu-red);
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 50px;
-            height: 2px;
-            background-color: var(--accent-color);
-            transition: width var(--transition-speed);
-        }
-
-        .section-title:hover::after {
-            width: 100%;
-        }
-
-        /* Hostel Selection Styles with Enhanced Animation */
-        .hostels-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-
-        .hostel-card {
-            background-color: var(--white);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-            transition: all var(--transition-speed);
-            cursor: pointer;
-            position: relative;
-            transform: translateY(0);
-        }
-
-        .hostel-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .hostel-image-container {
-            position: relative;
-            height: 180px;
-            overflow: hidden;
-        }
-
-        .hostel-image {
-            height: 100%;
-            width: 100%;
-            object-fit: cover;
-            transition: transform 0.8s;
-        }
-
-        .hostel-card:hover .hostel-image {
-            transform: scale(1.1);
-        }
-
-        .hostel-type-badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: linear-gradient(135deg, var(--klu-red), var(--klu-dark-red));
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: 500;
-            font-size: 14px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .hostel-info {
-            padding: 20px;
-        }
-
-        .hostel-name {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--dark-gray);
-        }
-
-        .hostel-description {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        .hostel-capacity {
-            display: flex;
-            align-items: center;
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .hostel-capacity i {
-            color: var(--klu-red);
-            margin-right: 8px;
-        }
-
-        .select-hostel-btn {
-            background: linear-gradient(135deg, var(--klu-red), var(--klu-dark-red));
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all var(--transition-speed);
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .select-hostel-btn i {
-            margin-left: 8px;
-            transition: transform var(--transition-speed);
-        }
-
-        .select-hostel-btn:hover {
-            box-shadow: 0 5px 15px rgba(210, 38, 48, 0.3);
-            transform: translateY(-3px);
-        }
-
-        .select-hostel-btn:hover i {
-            transform: translateX(5px);
-        }
-
-        /* Back Button */
-        .back-button {
-            background: linear-gradient(135deg, var(--dark-gray), #555);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all var(--transition-speed);
-            display: inline-flex;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .back-button i {
-            margin-right: 8px;
-            transition: transform var(--transition-speed);
-        }
-
-        .back-button:hover {
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            transform: translateY(-3px);
-        }
-
-        .back-button:hover i {
-            transform: translateX(-5px);
-        }
-
-        /* Selected Hostel Header */
-        .selected-hostel-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 30px;
-            background-color: var(--white);
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-        }
-
-        .selected-hostel-image {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 20px;
-            border: 3px solid var(--klu-red);
-        }
-
-        .selected-hostel-info h2 {
-            font-size: 28px;
-            color: var(--klu-red);
-            margin-bottom: 5px;
-        }
-
-        .selected-hostel-info p {
-            color: #666;
-            font-size: 16px;
-        }
-
-        .selected-hostel-badge {
-            background: linear-gradient(135deg, var(--klu-red), var(--klu-dark-red));
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: 500;
-            font-size: 14px;
-            display: inline-block;
-            margin-top: 10px;
-        }
-
-        /* Day Selector */
-        .day-selector {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 30px;
-            background-color: var(--white);
-            border-radius: 15px;
-            padding: 15px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-            overflow-x: auto;
-        }
-
-        .day-button {
-            background: none;
-            border: none;
-            padding: 10px 20px;
-            margin: 0 5px;
-            border-radius: 30px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all var(--transition-speed);
-            color: var(--dark-gray);
-            position: relative;
-        }
-
-        .day-button::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 3px;
-            background-color: var(--klu-red);
-            transition: width var(--transition-speed), left var(--transition-speed);
-        }
-
-        .day-button:hover {
-            color: var(--klu-red);
-        }
-
-        .day-button:hover::after {
-            width: 80%;
-            left: 10%;
-        }
-
-        .day-button.active {
-            background: linear-gradient(135deg, var(--klu-red), var(--klu-dark-red));
-            color: white;
-            box-shadow: 0 4px 10px rgba(210, 38, 48, 0.3);
-        }
-
-        .day-button.active::after {
-            width: 0;
-        }
-
-        .day-button.today {
-            position: relative;
-        }
-
-        .day-button.today::before {
-            content: '•';
-            position: absolute;
-            top: 0;
-            right: 10px;
-            color: var(--accent-color);
-            font-size: 20px;
-        }
-
-        /* Menu Styles */
-        .menu-section {
-            background-color: var(--white);
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-            margin-bottom: 40px;
-            animation: slideUp 0.6s ease-out;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Daily Rating */
-        .daily-rating {
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .rating-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--dark-gray);
-        }
-
-        .rating-stars {
-            display: flex;
-            align-items: center;
-        }
-
-        .rating-stars i {
-            color: var(--accent-color);
-            font-size: 20px;
-            margin-right: 3px;
-        }
-
-        .rating-value {
-            margin-left: 10px;
-            font-weight: 600;
-            color: var(--dark-gray);
-        }
-
-        /* Enhanced Meal Tabs */
-        .meal-tabs {
-            display: flex;
-            margin-bottom: 25px;
-            background-color: #f1f3f5;
-            border-radius: 50px;
-            padding: 5px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .meal-tab {
-            padding: 12px 25px;
-            cursor: pointer;
-            font-weight: 500;
-            color: var(--dark-gray);
-            border-radius: 50px;
-            transition: all var(--transition-speed);
-            z-index: 1;
-            flex: 1;
-            text-align: center;
-            position: relative;
-        }
-
-        .meal-tab:hover {
-            color: var(--klu-red);
-        }
-
-        .meal-tab.active {
-            color: white;
-        }
-
-        .tab-indicator {
-            position: absolute;
-            height: 80%;
-            top: 10%;
-            left: 0.5%;
-            width: 24.5%;
-            background: linear-gradient(135deg, var(--klu-red), var(--klu-dark-red));
-            border-radius: 50px;
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            z-index: 0;
-        }
-
-        /* Enhanced Meal Content */
-        .meal-content {
-            display: none;
-            transform: translateX(20px);
-            opacity: 0;
-            transition: all 0.4s;
-        }
-
-        .meal-content.active {
-            display: block;
-            animation: fadeIn 0.5s forwards;
-        }
-
-        .food-item {
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            background-color: #f8f9fa;
-            transition: all var(--transition-speed);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-        }
-
-        .food-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            background-color: #fff;
-        }
-
-        .food-icon {
-            margin-right: 15px;
-            font-size: 24px;
-            background-color: #fff;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .food-details {
-            flex: 1;
-        }
-
-        .food-name {
-            font-size: 18px;
-            color: var(--dark-gray);
-            font-weight: 500;
-            margin-bottom: 5px;
-        }
-
-        .food-description {
-            font-size: 14px;
-            color: #666;
-        }
-
-        .food-rating {
-            display: flex;
-            align-items: center;
-            margin-left: 15px;
-        }
-
-        .food-rating i {
-            color: var(--accent-color);
-            margin-right: 2px;
-        }
-
-        /* Footer Styles with Animation */
-        footer {
-            background: linear-gradient(135deg, #333, #222);
-            color: var(--white);
-            padding: 50px 0 30px;
-            position: relative;
-            margin-top: 100px;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--klu-red), var(--accent-color), var(--klu-red));
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-
-        .footer-section {
-            flex: 1;
-            min-width: 250px;
-            margin-bottom: 30px;
-            padding: 0 20px;
-        }
-
-        .footer-title {
-            font-size: 20px;
-            margin-bottom: 20px;
-            color: var(--white);
-            font-weight: 600;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 50px;
-            height: 2px;
-            background-color: var(--klu-red);
-        }
-
-        .footer-links a {
-            display: block;
-            color: #bbb;
-            margin-bottom: 10px;
-            text-decoration: none;
-            transition: all var(--transition-speed);
-            position: relative;
-            padding-left: 15px;
-        }
-
-        .footer-links a::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            transition: transform var(--transition-speed);
-        }
-
-        .footer-links a:hover {
-            color: var(--white);
-            padding-left: 20px;
-        }
-
-        .footer-links a:hover::before {
-            transform: translateX(5px);
-        }
-
-        .social-links {
-            display: flex;
-            margin-top: 20px;
-        }
-
-        .social-links a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: #444;
-            color: var(--white);
-            margin-right: 10px;
-            transition: all var(--transition-speed);
-        }
-
-        .social-links a:hover {
-            background-color: var(--klu-red);
-            transform: translateY(-5px);
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid #444;
-            margin-top: 30px;
-            color: #aaa;
-            font-size: 14px;
-        }
-
-        .developer {
-            color: var(--accent-color);
-            font-weight: 500;
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 768px) {
-            .hostels-grid {
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+// Hostel mess menu: data, database fallback and page logic.
+        // API Configuration
+        const API_URL = 'http://127.0.0.1:5000/api';
+        
+        // Fetch menu data from database
+        async function fetchMenuFromDatabase() {
+            try {
+                const response = await fetch(`${API_URL}/mess/menu`);
+                const data = await response.json();
+                
+                if (data.menus && data.menus.length > 0) {
+                    // Convert database format to the format expected by the page
+                    const convertedMenus = {
+                        himalaya: {},
+                        tulip: {},
+                        kanchanaganga: {},
+                        aravali: {}
+                    };
+                    
+                    // Group by day and meal type
+                    data.menus.forEach(menu => {
+                        const day = menu.day.toLowerCase();
+                        const mealType = menu.meal_type.toLowerCase();
+                        const items = menu.items.split(',').map(item => ({
+                            name: item.trim(),
+                            description: '',
+                            icon: '🍽️',
+                            rating: 4.0
+                        }));
+                        
+                        // Add to all hostels (you can customize this per hostel later)
+                        ['himalaya', 'tulip', 'kanchanaganga', 'aravali'].forEach(hostel => {
+                            if (!convertedMenus[hostel][day]) {
+                                convertedMenus[hostel][day] = {};
+                            }
+                            convertedMenus[hostel][day][mealType] = items;
+                        });
+                    });
+                    
+                    return convertedMenus;
+                }
+            } catch (error) {
+                console.error('Error fetching menu from database:', error);
             }
-
-            .meal-tabs {
-                overflow-x: auto;
-                white-space: nowrap;
-                justify-content: flex-start;
-                padding: 5px;
-            }
-
-            .meal-tab {
-                padding: 10px 15px;
-                flex: none;
-                width: auto;
-            }
-
-            .tab-indicator {
-                display: none;
-            }
-
-            .meal-tab.active {
-                background: linear-gradient(135deg, var(--klu-red), var(--klu-dark-red));
-            }
-
-            .footer-section {
-                flex: 100%;
-            }
-
-            .selected-hostel-header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .selected-hostel-image {
-                margin-right: 0;
-                margin-bottom: 15px;
-            }
-
-            .day-selector {
-                padding: 10px;
-            }
-
-            .day-button {
-                padding: 8px 15px;
-                font-size: 14px;
-            }
+            return null;
         }
-
-        @media (max-width: 480px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .logo {
-                margin-bottom: 15px;
-            }
-
-            .nav-links {
-                justify-content: center;
-            }
-
-            .nav-links a {
-                margin: 0 10px;
-                font-size: 16px;
-            }
-
-            .hostels-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .date-display {
-                width: 100%;
-                text-align: center;
-            }
-
-            .daily-rating {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .rating-stars {
-                margin-top: 10px;
-            }
-
-            .day-selector {
-                overflow-x: auto;
-                justify-content: flex-start;
-            }
-
-            .day-button {
-                padding: 8px 12px;
-                margin: 0 3px;
-                font-size: 13px;
-                white-space: nowrap;
-            }
-        }
-    </style>
-</head>
-<body>
-    <header id="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <img src="https://assets.onecompiler.app/42fq36qvd/433s28xjq/kloo_app_logo_enhanced.jpg" alt="KLU Logo">
-                    <h1>ONE MESS</h1>
-                </div>
-                <div class="nav-links">
-                    <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
-                    <a href="#"><i class="fas fa-utensils"></i> Menu</a>
-                    <a href="#mess.html"><i class="fas fa-building"></i> Hostels</a>
-                    <a href="#"><i class="fas fa-phone"></i> Contact</a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hostel Selection Page -->
-    <div id="hostel-selection-page" class="page active">
-        <div class="container main-content">
-            <div class="date-display" id="current-date">
-                <i class="fas fa-calendar-alt"></i> Thursday, April 3, 2025
-            </div>
-
-            <div class="welcome-message">
-                <h2>Welcome to KLU ONE MESS Platform</h2>
-                <p>Select your hostel below to view today's menu and ratings. Our digital platform provides real-time updates on meal schedules and menu items for all KLU hostels.</p>
-            </div>
-
-            <h2 class="section-title">Select Your Hostel</h2>
-            <div class="hostels-grid">
-                <div class="hostel-card" data-hostel="himalaya" data-type="Girls">
-                    <div class="hostel-image-container">
-<img src="https://assets.onecompiler.app/42fq36qvd/42yrqetcx/Screenshot%202024-11-21%20105958.png" 
-     alt="Himalaya Girls Hostel" 
-     class="hostel-image" 
-     width="300" height="180">
-<div class="hostel-type-badge">Girls</div>
-
-                    </div>
-                    <div class="hostel-info">
-                        <h3 class="hostel-name">Himalaya Hostel</h3>
-                        <p class="hostel-description">Modern accommodation with premium facilities for female students.</p>
-                        <div class="hostel-capacity">
-                            <i class="fas fa-users"></i> 
-                        </div>
-                        <button class="select-hostel-btn">View Menu <i class="fas fa-arrow-right"></i></button>
-                    </div>
-                </div>
-                <div class="hostel-card" data-hostel="tulip" data-type="Boys">
-                    <div class="hostel-image-container">
-                        <img src="https://assets.onecompiler.app/42fq36qvd/42yrzfg8u/tulip.jpg" alt="Tulip Boys Hostel" class="hostel-image" height="180" width="300">
-
-                        <div class="hostel-type-badge">Boys</div>
-                    </div>
-                    <div class="hostel-info">
-                        <h3 class="hostel-name">Tulip Hostel</h3>
-                        <p class="hostel-description">Spacious rooms with excellent sports facilities for male students.</p>
-                        <div class="hostel-capacity">
-                            <i class="fas fa-users"></i> 
-                        </div>
-                        <button class="select-hostel-btn">View Menu <i class="fas fa-arrow-right"></i></button>
-                    </div>
-                </div>
-                <div class="hostel-card" data-hostel="kanchanaganga" data-type="Girls">
-                    <div class="hostel-image-container">
-                        <img src="https://assets.onecompiler.app/42fq36qvd/4325r2b7b/kanchana.jpg" alt="Kanchanaganga Girls Hostel" class="hostel-image" height="180" width="300">
-
-                        <div class="hostel-type-badge">Girls</div>
-                    </div>
-                    <div class="hostel-info">
-                        <h3 class="hostel-name">Kanchanaganga Hostel</h3>
-                        <p class="hostel-description">Elegant accommodation with study areas and recreation facilities.</p>
-                        <div class="hostel-capacity">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <button class="select-hostel-btn">View Menu <i class="fas fa-arrow-right"></i></button>
-                    </div>
-                </div>
-                <div class="hostel-card" data-hostel="aravali" data-type="Boys">
-                    <div class="hostel-image-container">
-                       <img src="https://assets.onecompiler.app/42fq36qvd/4325r2b7b/aravali.jpg" alt="Aravali Vindhya Boys Hostel" class="hostel-image" height="180" width="300">
-
-                        <div class="hostel-type-badge">Boys</div>
-                    </div>
-                    <div class="hostel-info">
-                        <h3 class="hostel-name">Aravali Vindhya Hostel</h3>
-                        <p class="hostel-description">Contemporary living spaces with modern amenities for male students.</p>
-                        <div class="hostel-capacity">
-                            <i class="fas fa-users"></i> 
-                        </div>
-                        <button class="select-hostel-btn">View Menu <i class="fas fa-arrow-right"></i></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Menu Page -->
-    <div id="menu-page" class="page inactive">
-        <div class="container main-content">
-            <button class="back-button" id="back-button">
-                <i class="fas fa-arrow-left"></i> Back to Hostels
-            </button>
-
-            <div class="date-display">
-                <i class="fas fa-calendar-alt"></i> <span id="menu-date">Thursday, April 3, 2025</span>
-            </div>
-
-            <div class="selected-hostel-header">
-                <img src="/placeholder.svg?height=100&width=100" alt="Selected Hostel" class="selected-hostel-image" id="selected-hostel-img">
-                <div class="selected-hostel-info">
-                    <h2 id="selected-hostel-title">Hostel Name</h2>
-                    <p id="selected-hostel-description">Hostel description will appear here</p>
-                    <div class="selected-hostel-badge" id="selected-hostel-type">Hostel Type</div>
-                </div>
-            </div>
-
-            <!-- Day Selector -->
-            <div class="day-selector">
-                <button class="day-button" data-day="monday">Monday</button>
-                <button class="day-button" data-day="tuesday">Tuesday</button>
-                <button class="day-button" data-day="wednesday">Wednesday</button>
-                <button class="day-button" data-day="thursday">Thursday</button>
-                <button class="day-button" data-day="friday">Friday</button>
-                <button class="day-button" data-day="saturday">Saturday</button>
-                <button class="day-button" data-day="sunday">Sunday</button>
-            </div>
-
-            <div class="menu-section">
-                <div class="daily-rating">
-                    <div class="rating-title">Today's Overall Rating</div>
-                    <div class="rating-display">
-                        <div class="rating-stars" id="overall-rating">
-                            <!-- Stars will be added by JavaScript -->
-                        </div>
-                        <span class="rating-value" id="rating-value">0.0</span>
-                    </div>
-                </div>
-
-                <div class="meal-tabs">
-                    <div class="meal-tab active" data-meal="breakfast">
-                        <i class="fas fa-mug-hot"></i> Morning
-                    </div>
-                    <div class="meal-tab" data-meal="lunch">
-                        <i class="fas fa-hamburger"></i> Lunch
-                    </div>
-                    <div class="meal-tab" data-meal="snacks">
-                        <i class="fas fa-cookie"></i> Snacks
-                    </div>
-                    <div class="meal-tab" data-meal="dinner">
-                        <i class="fas fa-utensils"></i> Dinner
-                    </div>
-                    <div class="tab-indicator"></div>
-                </div>
-
-                <div class="meal-content active" id="breakfast">
-                    <!-- Breakfast items will be added by JavaScript -->
-                </div>
-
-                <div class="meal-content" id="lunch">
-                    <!-- Lunch items will be added by JavaScript -->
-                </div>
-
-                <div class="meal-content" id="snacks">
-                    <!-- Snacks items will be added by JavaScript -->
-                </div>
-
-                <div class="meal-content" id="dinner">
-                    <!-- Dinner items will be added by JavaScript -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3 class="footer-title">About ONE MESS</h3>
-                    <p>A centralized digital notice board for KLU hostel mess information, eliminating paper notices and ensuring all students have access to up-to-date meal information.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h3 class="footer-title">Quick Links</h3>
-                    <div class="footer-links">
-                        <a href="#">Home</a>
-                        <a href="#">Menu</a>
-                        <a href="#">Hostels</a>
-                        <a href="#">Contact</a>
-                        <a href="#">Feedback</a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h3 class="footer-title">Contact</h3>
-                    <div class="footer-links">
-                        <a href="#"><i class="fas fa-map-marker-alt"></i> KL University, Vaddeswaram</a>
-                        <a href="#"><i class="fas fa-envelope"></i> info@kluniversity.in</a>
-                        <a href="#"><i class="fas fa-phone"></i> +91 123-456-7890</a>
-                        <a href="#"><i class="fas fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</a>
-                    </div>
-                </div>
-            </div>
-            <div class="copyright">
-                &copy; 2025 KL University. All rights reserved. Developed by <span class="developer">Sumanth</span>.
-            </div>
-        </div>
-    </footer>
-
-    <script>
+        
         // Menu data for each hostel organized by days of the week
-        const hostelMenus = {
+        let hostelMenus = {
             himalaya: {
                 monday: {
                     breakfast: [
@@ -2650,10 +1614,10 @@ dinner: [
             const mealContent = document.getElementById(mealType);
             mealContent.innerHTML = '';
             
-            // Check if menu data exists for this day
-            if (!hostelMenus[hostelId][day] || !hostelMenus[hostelId][day][mealType] || hostelMenus[hostelId][day][mealType].length === 0) {
+            // Check if hostel exists and menu data exists for this day
+            if (!hostelMenus[hostelId] || !hostelMenus[hostelId][day] || !hostelMenus[hostelId][day][mealType] || hostelMenus[hostelId][day][mealType].length === 0) {
                 // If no data for this day, show Monday's menu as fallback
-                if (day !== 'monday' && hostelMenus[hostelId]['monday'][mealType]) {
+                if (day !== 'monday' && hostelMenus[hostelId] && hostelMenus[hostelId]['monday'] && hostelMenus[hostelId]['monday'][mealType]) {
                     const fallbackMessage = document.createElement('div');
                     fallbackMessage.className = 'food-item';
                     fallbackMessage.innerHTML = `
@@ -2701,10 +1665,10 @@ dinner: [
                 <div class="food-icon">${meal.icon}</div>
                 <div class="food-details">
                     <div class="food-name">${meal.name}</div>
-                    <div class="food-description">${meal.description}</div>
+                    <div class="food-description">${meal.description || 'Freshly prepared'}</div>
                 </div>
                 <div class="food-rating">
-                    ${generateStarRating(meal.rating)}
+                    <div class="stars-row">${generateStarRating(meal.rating)}</div>
                     <span class="rating-value">${meal.rating}</span>
                 </div>
             `;
@@ -2755,50 +1719,90 @@ dinner: [
         }
         
         // Initialize the application
-        function initApp() {
+        async function initApp() {
+            // Load menu from database first
+            const dbMenus = await fetchMenuFromDatabase();
+            const menuStatus = document.getElementById('menuStatus');
+            if (dbMenus) {
+                hostelMenus = dbMenus;
+                console.log('✅ Menu loaded from database');
+                if (menuStatus) menuStatus.innerHTML = '<i class="fas fa-circle-check" aria-hidden="true"></i> Live menu loaded';
+            } else {
+                console.log('⚠️ Using default hardcoded menu');
+                if (menuStatus) menuStatus.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> Showing standard weekly menu';
+            }
+            if (menuStatus) menuStatus.classList.add('is-ready');
+            
             const currentDay = getCurrentDay();
             const dayButtons = document.querySelectorAll('.day-button');
             
+            // Mark the given day as the active (pressed) day button
+            function setActiveDay(day) {
+                dayButtons.forEach(btn => {
+                    const isActive = btn.getAttribute('data-day') === day;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+            }
+
             // Set the current day as active
             dayButtons.forEach(button => {
                 if (button.getAttribute('data-day') === currentDay) {
-                    button.classList.add('active', 'today');
+                    button.classList.add('today');
+                    button.insertAdjacentHTML('beforeend', '<span class="sr-only"> (today)</span>');
                 }
             });
+            setActiveDay(currentDay);
             
             // Hostel selection functionality
             const hostelCards = document.querySelectorAll('.hostel-card');
             
+            // Helper function to handle hostel selection
+            function selectHostel(card) {
+                // Get hostel data
+                const hostelId = card.getAttribute('data-hostel');
+                const hostelName = card.querySelector('.hostel-name').textContent;
+                const hostelDescription = card.querySelector('.hostel-description').textContent;
+                const hostelType = card.getAttribute('data-type');
+                const hostelImage = card.querySelector('.hostel-image').src;
+                
+                // Update selected hostel info
+                document.getElementById('selected-hostel-title').textContent = hostelName;
+                document.getElementById('selected-hostel-description').textContent = hostelDescription;
+                document.getElementById('selected-hostel-type').textContent = hostelType;
+                document.getElementById('selected-hostel-img').src = hostelImage;
+                
+                // Populate meal content for the selected hostel and current day
+                setActiveDay(currentDay);
+                populateMealContent(hostelId, currentDay, 'breakfast');
+                populateMealContent(hostelId, currentDay, 'lunch');
+                populateMealContent(hostelId, currentDay, 'snacks');
+                populateMealContent(hostelId, currentDay, 'dinner');
+                
+                // Update overall rating
+                updateOverallRating(hostelId, currentDay);
+                
+                // Show menu page
+                showPage('menu-page');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+
             hostelCards.forEach(card => {
-                card.addEventListener('click', () => {
-                    // Get hostel data
-                    const hostelId = card.getAttribute('data-hostel');
-                    const hostelName = card.querySelector('.hostel-name').textContent;
-                    const hostelDescription = card.querySelector('.hostel-description').textContent;
-                    const hostelType = card.getAttribute('data-type');
-                    const hostelImage = card.querySelector('.hostel-image').src;
-                    
-                    // Update selected hostel info
-                    document.getElementById('selected-hostel-title').textContent = hostelName;
-                    document.getElementById('selected-hostel-description').textContent = hostelDescription;
-                    document.getElementById('selected-hostel-type').textContent = hostelType;
-                    document.getElementById('selected-hostel-img').src = hostelImage;
-                    
-                    // Populate meal content for the selected hostel and current day
-                    populateMealContent(hostelId, currentDay, 'breakfast');
-                    populateMealContent(hostelId, currentDay, 'lunch');
-                    populateMealContent(hostelId, currentDay, 'snacks');
-                    populateMealContent(hostelId, currentDay, 'dinner');
-                    
-                    // Update overall rating
-                    updateOverallRating(hostelId, currentDay);
-                    
-                    // Show menu page
-                    showPage('menu-page');
-                    
-                    // Scroll to top
-                    window.scrollTo(0, 0);
+                // Click on entire card
+                card.addEventListener('click', (e) => {
+                    selectHostel(card);
                 });
+                
+                // Also handle button click explicitly
+                const btn = card.querySelector('.select-hostel-btn');
+                if (btn) {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation(); // Prevent double trigger
+                        selectHostel(card);
+                    });
+                }
             });
             
             // Back button functionality
@@ -2810,14 +1814,11 @@ dinner: [
             // Day selector functionality
             dayButtons.forEach(button => {
                 button.addEventListener('click', () => {
-                    // Remove active class from all buttons
-                    dayButtons.forEach(btn => btn.classList.remove('active'));
-                    
-                    // Add active class to clicked button
-                    button.classList.add('active');
-                    
-                    // Get selected day and hostel
+                    // Get selected day and mark it active
                     const selectedDay = button.getAttribute('data-day');
+                    setActiveDay(selectedDay);
+                    
+                    // Get selected hostel
                     const selectedHostel = document.getElementById('selected-hostel-title').textContent;
                     
                     // Find hostel ID from name
@@ -2848,10 +1849,11 @@ dinner: [
             mealTabs.forEach((tab, index) => {
                 tab.addEventListener('click', () => {
                     // Remove active class from all tabs
-                    mealTabs.forEach(t => t.classList.remove('active'));
+                    mealTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
                     
                     // Add active class to clicked tab
                     tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
                     
                     // Move tab indicator
                     if (window.innerWidth > 768) {
@@ -2867,20 +1869,7 @@ dinner: [
                     document.getElementById(mealType).classList.add('active');
                 });
             });
-            
-            // Header scroll effect
-            window.addEventListener('scroll', () => {
-                const header = document.getElementById('header');
-                if (window.scrollY > 50) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            });
         }
         
         // Initialize the application when the DOM is loaded
         document.addEventListener('DOMContentLoaded', initApp);
-    </script>
-</body>
-</html>

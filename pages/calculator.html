@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KLU Attendance Calculator (LTPS) & SGPA / CGPA Calculator | KLU ONE</title>
+  <meta name="description" content="Free KL University attendance calculator with LTPS weightage (Lecture, Tutorial, Practical, Skilling), ERP attendance paste, classes-you-can-skip planner, plus KLU SGPA, CGPA and CGPA to percentage calculators.">
+  <meta name="keywords" content="KLU attendance calculator, KL University attendance calculator, LTPS attendance calculator, KLU LTPS calculator, KLU attendance percentage, KLU 75 percent attendance, KLU ERP attendance, KLU SGPA calculator, KLU CGPA calculator, KLU CGPA to percentage, KLEF attendance calculator">
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="google2ba0c9b2d74a181f" />
+  <meta name="google-site-verification" content="googleb4738ddb2ebfef64" />
+  <link rel="canonical" href="https://mallampati-sumanth.github.io/KLU-ONE/pages/calculator.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Mallampati Sumanth">
+  <meta name="application-name" content="KLU ONE">
+  <meta name="apple-mobile-web-app-title" content="KLU ONE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KLU ONE">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="KLU Attendance Calculator (LTPS) & SGPA / CGPA Calculator | KLU ONE">
+  <meta property="og:description" content="Free KL University attendance calculator with LTPS weightage (Lecture, Tutorial, Practical, Skilling), ERP attendance paste, classes-you-can-skip planner, plus KLU SGPA, CGPA and CGPA to percentage calculators.">
+  <meta property="og:url" content="https://mallampati-sumanth.github.io/KLU-ONE/pages/calculator.html">
+  <meta property="og:image" content="https://mallampati-sumanth.github.io/KLU-ONE/assets/images/kluone-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KLU ONE – KL University student app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KLU Attendance Calculator (LTPS) & SGPA / CGPA Calculator | KLU ONE">
+  <meta name="twitter:description" content="Free KL University attendance calculator with LTPS weightage (Lecture, Tutorial, Practical, Skilling), ERP attendance paste, classes-you-can-skip planner, plus KLU SGPA, CGPA and CGPA to percentage calculators.">
+  <meta name="twitter:image" content="https://mallampati-sumanth.github.io/KLU-ONE/assets/images/kluone-og.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://mallampati-sumanth.github.io/KLU-ONE/pages/calculator.html#webpage",
+      "url": "https://mallampati-sumanth.github.io/KLU-ONE/pages/calculator.html",
+      "name": "KLU Attendance Calculator (LTPS) & SGPA / CGPA Calculator | KLU ONE",
+      "description": "Free KL University attendance calculator with LTPS weightage (Lecture, Tutorial, Practical, Skilling), ERP attendance paste, classes-you-can-skip planner, plus KLU SGPA, CGPA and CGPA to percentage calculators.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://mallampati-sumanth.github.io/KLU-ONE/#website",
+        "name": "KLU ONE",
+        "url": "https://mallampati-sumanth.github.io/KLU-ONE/"
+      },
+      "about": {
+        "@type": "CollegeOrUniversity",
+        "name": "KL University (Koneru Lakshmaiah Education Foundation)",
+        "address": "Vaddeswaram, Guntur, Andhra Pradesh 522302"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "KLU ONE",
+          "item": "https://mallampati-sumanth.github.io/KLU-ONE/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculators",
+          "item": "https://mallampati-sumanth.github.io/KLU-ONE/pages/calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "KLU Attendance & GPA Calculator",
+      "url": "https://mallampati-sumanth.github.io/KLU-ONE/pages/calculator.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any (web browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    }
+  ]
+}
+  </script>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/png" href="../assets/images/kluonelogo">
+  <link rel="apple-touch-icon" href="../assets/images/kluonelogo">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/calculator.css">
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PEFZ2SXYCM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PEFZ2SXYCM', {
+      'send_page_view': true,
+      'cookie_flags': 'SameSite=None;Secure',
+      'linker': {
+        'domains': ['mallampati-sumanth.github.io', 'kluone.netlify.app']
+      }
+    });
+  </script>
+  <script src="../js/security.js"></script>
+</head>
+<body class="has-bottom-nav" data-page="calculator">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="shell app-header__inner">
+      <a class="brand" href="../index.html" aria-label="KLU ONE home">
+        <img src="../assets/images/kluonelogo" alt="" width="34" height="34">
+        <span class="brand__name">KLU <strong>ONE</strong></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="https://newerp.kluniversity.in/" data-nav="erp" target="_blank" rel="noopener noreferrer">ERP <i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://lms.kluniversity.in/login/index.php" data-nav="lms" target="_blank" rel="noopener noreferrer">LMS <i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://academics.klef.in/klef" data-nav="academics" target="_blank" rel="noopener noreferrer">Academics <i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+        <a href="../pages/mess.html" data-nav="mess">Mess</a>
+        <a href="../pages/cabin.html" data-nav="cabin">Cabin</a>
+        <a href="../pages/calculator.html" data-nav="calculator" aria-current="page">Calculator</a>
+        <a href="../pages/holidays.html" data-nav="holidays">Holidays</a>
+        <a href="../pages/map.html" data-nav="map">Map</a>
+        <a href="../pages/transport.html" data-nav="transport">Transport</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="apk-btn" href="../assets/downloads/KLU-ONE.apk" download>
+          <i class="fas fa-download" aria-hidden="true"></i>
+          <span class="btn-label">Get APK</span>
+        </a>
+        <button class="menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="mobileMenuOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="mobileMenu" aria-label="Menu" aria-hidden="true">
+    <div class="drawer__head">
+      <a class="brand" href="../index.html" aria-label="KLU ONE home">
+        <img src="../assets/images/kluonelogo" alt="" width="34" height="34">
+        <span class="brand__name">KLU <strong>ONE</strong></span>
+      </a>
+      <button class="icon-btn" id="mobileMenuClose" type="button" aria-label="Close menu">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="drawer__label">Campus</p>
+    <nav class="drawer-nav" aria-label="Campus pages">
+      <a href="../index.html" data-nav="home"><i class="fas fa-house" aria-hidden="true"></i>Home</a>
+      <a href="../pages/mess.html" data-nav="mess"><i class="fas fa-utensils" aria-hidden="true"></i>Mess</a>
+      <a href="../pages/cabin.html" data-nav="cabin"><i class="fas fa-door-open" aria-hidden="true"></i>Cabin</a>
+      <a href="../pages/calculator.html" data-nav="calculator" aria-current="page"><i class="fas fa-calculator" aria-hidden="true"></i>Calculator</a>
+      <a href="../pages/holidays.html" data-nav="holidays"><i class="fas fa-calendar-days" aria-hidden="true"></i>Holidays</a>
+      <a href="../pages/map.html" data-nav="map"><i class="fas fa-map-location-dot" aria-hidden="true"></i>Map</a>
+      <a href="../pages/transport.html" data-nav="transport"><i class="fas fa-bus" aria-hidden="true"></i>Transport</a>
+    </nav>
+    <p class="drawer__label">University portals</p>
+    <nav class="drawer-nav" aria-label="University portals">
+      <a href="https://newerp.kluniversity.in/" data-nav="erp" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-graduate" aria-hidden="true"></i>ERP<i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+      <a href="https://lms.kluniversity.in/login/index.php" data-nav="lms" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open" aria-hidden="true"></i>LMS<i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+      <a href="https://academics.klef.in/klef" data-nav="academics" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Academics<i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
+    </nav>
+    <div class="drawer__cta">
+      <a class="apk-btn" href="../assets/downloads/KLU-ONE.apk" download>
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span class="btn-label">Download Android APK</span>
+      </a>
+    </div>
+  </aside>
+
+  <main id="main" class="app-main calc">
+    <div class="shell">
+
+      <header class="page-head">
+        <span class="eyebrow">Academic tools</span>
+        <h1>KLU <span class="brand-word">ONE</span> Calculators</h1>
+        <p>Track your LTPS attendance, SGPA and CGPA, convert CGPA to percentage, or paste your ERP attendance for an instant breakdown.</p>
+      </header>
+
+      <div class="app-container calc-layout">
+        <!-- Navigation -->
+        <nav class="nav-tabs" aria-label="Calculators">
+          <button class="nav-tab active" type="button" data-tab="attendance">
+            <span class="nav-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span>
+            <span class="nav-text">LTPS Attendance</span>
+            <span class="nav-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="nav-tab" type="button" data-tab="sgpa">
+            <span class="nav-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></span>
+            <span class="nav-text">SGPA</span>
+            <span class="nav-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="nav-tab" type="button" data-tab="cgpa">
+            <span class="nav-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></span>
+            <span class="nav-text">CGPA</span>
+            <span class="nav-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="nav-tab" type="button" data-tab="cgpa-percentage">
+            <span class="nav-icon" aria-hidden="true"><i class="fas fa-percent"></i></span>
+            <span class="nav-text">CGPA to %</span>
+            <span class="nav-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="nav-tab" type="button" data-tab="paste-attendance">
+            <span class="nav-icon" aria-hidden="true"><i class="fas fa-paste"></i></span>
+            <span class="nav-text">Paste ERP Attendance</span>
+            <span class="nav-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="nav-tab" type="button" data-tab="attendance-tracker">
+            <span class="nav-icon" aria-hidden="true"><i class="fas fa-chart-pie"></i></span>
+            <span class="nav-text">Attendance When Absent</span>
+            <span class="nav-indicator" aria-hidden="true"></span>
+          </button>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="content">
+
+          <!-- Attendance Calculator -->
+          <section class="calculator-section active" id="attendance" aria-labelledby="attendance-title">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-icon" aria-hidden="true"><i class="fas fa-calculator"></i></div>
+                <div>
+                  <h2 id="attendance-title">LTPS Attendance Calculator</h2>
+                  <p class="card-description">Weighted attendance for Lecture, Tutorial, Practical and Skilling classes. Leave a component empty if your subject doesn't have it.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="form" novalidate>
+                  <div class="form-group">
+                    <label for="subjectNameInput"><i class="fas fa-book" aria-hidden="true"></i> Subject name <span class="optional">(optional)</span></label>
+                    <div class="input-wrapper">
+                      <input type="text" id="subjectNameInput" placeholder="e.g. Data Structures" autocomplete="off">
+                    </div>
+                  </div>
+
+                  <div id="errorNote" class="finalError alert is-danger" role="alert"><i class="fas fa-circle-exclamation" aria-hidden="true"></i><span>Please ensure inputs are valid. Attended can't exceed conducted minus TCBR, and each component needs both conducted and attended.</span></div>
+
+                  <fieldset class="ltps-group" id="lectureInputsContainer">
+                    <legend><i class="fas fa-chalkboard-user" aria-hidden="true"></i> Lecture <span class="weight">&times;1</span></legend>
+                    <div class="ltps-inputs">
+                      <div class="input-wrapper"><label for="lectureConducted">Conducted</label><input type="number" id="lectureConducted" min="0" inputmode="numeric" placeholder="0"></div>
+                      <div class="input-wrapper"><label for="lectureAttended">Attended</label><input type="number" id="lectureAttended" min="0" inputmode="numeric" placeholder="0"></div>
+                      <div class="input-wrapper"><label for="lectureTcbr">TCBR</label><input type="number" id="lectureTcbr" min="0" inputmode="numeric" placeholder="0"></div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="ltps-group" id="tutorialInputsContainer">
+                    <legend><i class="fas fa-users" aria-hidden="true"></i> Tutorial <span class="weight">&times;1</span></legend>
+                    <div class="ltps-inputs">
+                      <div class="input-wrapper"><label for="tutorialConducted">Conducted</label><input type="number" id="tutorialConducted" min="0" inputmode="numeric" placeholder="0"></div>
+                      <div class="input-wrapper"><label for="tutorialAttended">Attended</label><input type="number" id="tutorialAttended" min="0" inputmode="numeric" placeholder="0"></div>
+                      <div class="input-wrapper"><label for="tutorialTcbr">TCBR</label><input type="number" id="tutorialTcbr" min="0" inputmode="numeric" placeholder="0"></div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="ltps-group" id="practicalInputsContainer">
+                    <legend><i class="fas fa-flask" aria-hidden="true"></i> Practical <span class="weight">&times;0.5</span></legend>
+                    <div class="ltps-inputs">
+                      <div class="input-wrapper"><label for="practicalConducted">Conducted</label><input type="number" id="practicalConducted" min="0" inputmode="numeric" placeholder="0"></div>
+                      <div class="input-wrapper"><label for="practicalAttended">Attended</label><input type="number" id="practicalAttended" min="0" inputmode="numeric" placeholder="0"></div>
+                      <div class="input-wrapper"><label for="practicalTcbr">TCBR</label><input type="number" id="practicalTcbr" min="0" inputmode="numeric" placeholder="0"></div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="ltps-group" id="skillInputsContainer">
+                    <legend><i class="fas fa-laptop-code" aria-hidden="true"></i> Skilling <span class="weight">&times;0.25</span></legend>
+                    <div class="ltps-inputs">
+                      <div class="input-wrapper"><label for="skillConducted">Conducted</label><input type="number" id="skillConducted" min="0" inputmode="numeric" placeholder="0"></div>
+                      <div class="input-wrapper"><label for="skillAttended">Attended</label><input type="number" id="skillAttended" min="0" inputmode="numeric" placeholder="0"></div>
+                      <div class="input-wrapper"><label for="skillTcbr">TCBR</label><input type="number" id="skillTcbr" min="0" inputmode="numeric" placeholder="0"></div>
+                    </div>
+                  </fieldset>
+
+                  <div class="button-group">
+                    <button type="submit" class="btn btn-primary">
+                      <span class="btn-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span>
+                      <span class="btn-content">Calculate</span>
+                    </button>
+                    <button type="reset" class="btn btn-secondary" id="ltpsReset">
+                      <span class="btn-icon" aria-hidden="true"><i class="fas fa-rotate-left"></i></span>
+                      <span class="btn-content">Reset</span>
+                    </button>
+                  </div>
+                </form>
+
+                <span id="result" hidden></span>
+              </div>
+
+              <div class="results-section hidden" id="attendanceResults" aria-live="polite">
+                <div class="results-header"><h3>Results</h3><div class="results-divider"></div></div>
+                <div class="result-card">
+                  <div class="result-visual">
+                    <div class="circular-progress">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress-bar" cx="50" cy="50" r="45"></circle>
+                      </svg>
+                      <div class="progress-value"><span id="attendanceValue">0</span>%</div>
+                    </div>
+                  </div>
+                  <div class="result-details">
+                    <h4 id="subjectResult">Subject: N/A</h4>
+                    <h4 id="overallAttendance">Overall Attendance: 0%</h4>
+                    <div class="status-badge" id="attendanceStatus">Calculating...</div>
+                    <div class="component-analysis">
+                      <h5>Component Analysis:</h5>
+                      <ul id="componentAnalysis"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SGPA Calculator -->
+          <section class="calculator-section" id="sgpa" aria-labelledby="sgpa-title">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
+                <div>
+                  <h2 id="sgpa-title">Current Semester SGPA</h2>
+                  <p class="card-description">Enter credits and grade points for each subject to calculate your semester GPA.</p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="numSubjects"><i class="fas fa-list-ol" aria-hidden="true"></i> Number of subjects</label>
+                  <div class="input-wrapper input-inline">
+                    <input type="number" id="numSubjects" min="1" max="12" value="6" inputmode="numeric">
+                    <span class="input-focus-effect"></span>
+                    <button id="generateSubjects" class="btn btn-tonal btn-inline" type="button">
+                      <span class="btn-content">Generate</span>
+                      <span class="btn-icon" aria-hidden="true"><i class="fas fa-table-list"></i></span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="subjects-head" aria-hidden="true">
+                  <span>Subject</span><span>Credits</span><span>Grade points</span>
+                </div>
+                <div id="subjectsContainer" class="subjects-container"></div>
+
+                <div class="subjects-toolbar">
+                  <div class="btn-row btn-row--split">
+                    <button id="addSubject" class="btn btn-secondary btn-sm" type="button"><i class="fas fa-plus" aria-hidden="true"></i> Add subject</button>
+                    <button id="removeSubject" class="btn btn-secondary btn-sm" type="button"><i class="fas fa-minus" aria-hidden="true"></i> Remove subject</button>
+                  </div>
+                  <p class="live-total" id="sgpaLiveTotals" aria-live="polite">0 subjects &middot; 0 credits</p>
+                </div>
+
+                <div class="button-group">
+                  <button id="calculateSGPA" class="btn btn-primary" type="button">
+                    <span class="btn-content">Calculate SGPA</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span>
+                    <span class="btn-effect"></span>
+                  </button>
+                  <button id="resetSGPA" class="btn btn-secondary" type="button">
+                    <span class="btn-content">Reset</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-rotate-left"></i></span>
+                    <span class="btn-effect"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="results-section hidden" id="sgpaResults" aria-live="polite">
+                <div class="results-header"><h3>Results</h3><div class="results-divider"></div></div>
+                <div class="result-card">
+                  <div class="result-visual">
+                    <div class="circular-progress">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress-bar" cx="50" cy="50" r="45"></circle>
+                      </svg>
+                      <div class="progress-value"><span id="sgpaValue">0</span></div>
+                    </div>
+                  </div>
+                  <div class="result-details">
+                    <h4>Your SGPA</h4>
+                    <div class="status-badge" id="sgpaStatus">Calculating...</div>
+                    <div class="component-analysis">
+                      <h5>Credit Distribution:</h5>
+                      <div id="creditDistribution"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CGPA Calculator -->
+          <section class="calculator-section" id="cgpa" aria-labelledby="cgpa-title">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                  <h2 id="cgpa-title">Overall CGPA Calculator</h2>
+                  <p class="card-description">Combine your previous CGPA with this semester's SGPA, weighted by credits.</p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="previousCGPA"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Previous CGPA</label>
+                    <div class="input-wrapper"><input type="number" id="previousCGPA" min="0" max="10" step="0.01" inputmode="decimal" placeholder="e.g. 8.45"><span class="input-focus-effect"></span></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="previousCredits"><i class="fas fa-award" aria-hidden="true"></i> Previous total credits</label>
+                    <div class="input-wrapper"><input type="number" id="previousCredits" min="0" inputmode="decimal" placeholder="e.g. 80"><span class="input-focus-effect"></span></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="currentSGPA"><i class="fas fa-chart-column" aria-hidden="true"></i> Current semester SGPA</label>
+                    <div class="input-wrapper"><input type="number" id="currentSGPA" min="0" max="10" step="0.01" inputmode="decimal" placeholder="e.g. 9.1"><span class="input-focus-effect"></span></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="currentCredits"><i class="fas fa-certificate" aria-hidden="true"></i> Current semester credits</label>
+                    <div class="input-wrapper"><input type="number" id="currentCredits" min="0" inputmode="decimal" placeholder="e.g. 22"><span class="input-focus-effect"></span></div>
+                  </div>
+                </div>
+
+                <div class="button-group">
+                  <button id="calculateCGPA" class="btn btn-primary" type="button">
+                    <span class="btn-content">Calculate CGPA</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span>
+                    <span class="btn-effect"></span>
+                  </button>
+                  <button id="resetCGPA" class="btn btn-secondary" type="button">
+                    <span class="btn-content">Reset</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-rotate-left"></i></span>
+                    <span class="btn-effect"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="results-section hidden" id="cgpaResults" aria-live="polite">
+                <div class="results-header"><h3>Results</h3><div class="results-divider"></div></div>
+                <div class="result-card">
+                  <div class="result-visual">
+                    <div class="circular-progress">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress-bar" cx="50" cy="50" r="45"></circle>
+                      </svg>
+                      <div class="progress-value"><span id="cgpaValue">0</span></div>
+                    </div>
+                  </div>
+                  <div class="result-details">
+                    <h4>Your CGPA</h4>
+                    <div class="status-badge" id="cgpaStatus">Calculating...</div>
+                    <div class="component-analysis">
+                      <h5>Credit Summary:</h5>
+                      <div id="creditSummary"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CGPA to Percentage Calculator -->
+          <section class="calculator-section" id="cgpa-percentage" aria-labelledby="pct-title">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-icon" aria-hidden="true"><i class="fas fa-percent"></i></div>
+                <div>
+                  <h2 id="pct-title">CGPA to Percentage</h2>
+                  <p class="card-description">Convert your CGPA to percentage as per university guidelines.</p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="cgpaInput"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Your CGPA</label>
+                  <div class="input-wrapper"><input type="number" id="cgpaInput" min="0" max="10" step="0.01" inputmode="decimal" placeholder="e.g. 9.0"><span class="input-focus-effect"></span></div>
+                </div>
+
+                <div class="button-group">
+                  <button id="calculatePercentage" class="btn btn-primary" type="button">
+                    <span class="btn-content">Convert to Percentage</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></span>
+                    <span class="btn-effect"></span>
+                  </button>
+                  <button id="resetPercentage" class="btn btn-secondary" type="button">
+                    <span class="btn-content">Reset</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-rotate-left"></i></span>
+                    <span class="btn-effect"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="results-section hidden" id="percentageResults" aria-live="polite">
+                <div class="results-header"><h3>Conversion Results</h3><div class="results-divider"></div></div>
+                <div class="result-card">
+                  <div class="result-visual">
+                    <div class="circular-progress">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress-bar" cx="50" cy="50" r="45"></circle>
+                      </svg>
+                      <div class="progress-value"><span id="percentageValue">0</span>%</div>
+                    </div>
+                  </div>
+                  <div class="result-details">
+                    <h4>Your Percentage</h4>
+                    <div class="status-badge" id="percentageStatus">Calculating...</div>
+                    <div class="component-analysis">
+                      <h5>Details:</h5>
+                      <ul id="percentageAnalysis"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Paste Attendance Calculator -->
+          <section class="calculator-section" id="paste-attendance" aria-labelledby="paste-title">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-icon" aria-hidden="true"><i class="fas fa-paste"></i></div>
+                <div>
+                  <h2 id="paste-title">Paste ERP Attendance</h2>
+                  <p class="card-description">Paste attendance data from the college ERP and get weighted LTPS results for every subject.</p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="pa-info-banner">
+                  <h3><i class="fas fa-circle-info" aria-hidden="true"></i> How to use</h3>
+                  <p>Copy your full KLU ERP attendance table and paste it below. This parser calculates overall attendance using the same LTPS weights as the manual calculator.</p>
+                  <div class="pa-tip-box">Tip: Copy the entire table at once, including all subject rows.</div>
+                  <div class="pa-format-preview" aria-label="Example format">
+                    <div>#   Code    Subject Name                 Type  Conducted  Attended  %</div>
+                    <div class="pa-row1">1   CS101   Data Structures              L     40         36       90%</div>
+                    <div class="pa-row2">2   CS101   Data Structures              P     20         18       90%</div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="attendanceData"><i class="fas fa-clipboard" aria-hidden="true"></i> Paste attendance data</label>
+                  <textarea id="attendanceData" class="pa-paste-area" placeholder="Paste your ERP attendance table here..."></textarea>
+                </div>
+
+                <div class="button-group">
+                  <button id="calculatePasteAttendance" class="btn btn-primary" type="button">
+                    <span class="btn-content">Calculate Results</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span>
+                  </button>
+                  <button id="resetPasteAttendance" class="btn btn-secondary" type="button">
+                    <span class="btn-content">Clear</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-trash"></i></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="results-section hidden" id="pasteAttendanceResults" aria-live="polite">
+                <div class="results-header"><h3>Attendance Analysis</h3><div class="results-divider"></div></div>
+                <div class="pa-summary">
+                  <div class="pa-summary-stat"><div class="pa-summary-stat-val" id="paSumTotal">0</div><div class="pa-summary-stat-lbl">Subjects</div></div>
+                  <div class="pa-summary-stat"><div class="pa-summary-stat-val" id="paSumSafe">0</div><div class="pa-summary-stat-lbl">Safe &ge; 75%</div></div>
+                  <div class="pa-summary-stat"><div class="pa-summary-stat-val" id="paSumLow">0</div><div class="pa-summary-stat-lbl">Below 75%</div></div>
+                  <div class="pa-summary-stat"><div class="pa-summary-stat-val" id="paSumAvg">0%</div><div class="pa-summary-stat-lbl">Average</div></div>
+                </div>
+                <div id="pasteAttendanceOutput" class="parsed-results"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Attendance Tracker -->
+          <section class="calculator-section" id="attendance-tracker" aria-labelledby="tracker-title">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-icon" aria-hidden="true"><i class="fas fa-chart-pie"></i></div>
+                <div>
+                  <h2 id="tracker-title">Attendance When Absent</h2>
+                  <p class="card-description">See how many classes you need to attend &mdash; or can miss &mdash; to reach your target.</p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="form-grid form-grid--3">
+                  <div class="form-group">
+                    <label for="totalClasses"><i class="fas fa-list-ol" aria-hidden="true"></i> Classes conducted</label>
+                    <div class="input-wrapper"><input type="number" id="totalClasses" min="0" inputmode="numeric" placeholder="e.g. 60"><span class="input-focus-effect"></span></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="attendedClasses"><i class="fas fa-circle-check" aria-hidden="true"></i> Classes attended</label>
+                    <div class="input-wrapper"><input type="number" id="attendedClasses" min="0" inputmode="numeric" placeholder="e.g. 48"><span class="input-focus-effect"></span></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="targetPercentage"><i class="fas fa-bullseye" aria-hidden="true"></i> Target (%)</label>
+                    <div class="input-wrapper"><input type="number" id="targetPercentage" min="0" max="100" value="75" inputmode="decimal" placeholder="75"><span class="input-focus-effect"></span></div>
+                  </div>
+                </div>
+
+                <div class="button-group">
+                  <button id="calculateTracker" class="btn btn-primary" type="button">
+                    <span class="btn-content">Calculate</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span>
+                    <span class="btn-effect"></span>
+                  </button>
+                  <button id="resetTracker" class="btn btn-secondary" type="button">
+                    <span class="btn-content">Reset</span>
+                    <span class="btn-icon" aria-hidden="true"><i class="fas fa-rotate-left"></i></span>
+                    <span class="btn-effect"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="results-section hidden" id="trackerResults" aria-live="polite">
+                <div class="results-header"><h3>Results</h3><div class="results-divider"></div></div>
+                <div class="result-card">
+                  <div class="result-visual">
+                    <div class="circular-progress">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress-bar" cx="50" cy="50" r="45"></circle>
+                      </svg>
+                      <div class="progress-value"><span id="currentAttendanceValue">0</span>%</div>
+                    </div>
+                  </div>
+                  <div class="result-details">
+                    <h4>Current Attendance Analysis</h4>
+                    <div class="status-badge" id="trackerStatus">Calculating...</div>
+                    <div class="component-analysis">
+                      <h5>Attendance Insights:</h5>
+                      <ul id="trackerAnalysis"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="../index.html" aria-label="KLU ONE home">
+            <img src="../assets/images/kluonelogo" alt="" width="34" height="34" loading="lazy">
+            <span class="brand__name">KLU <strong>ONE</strong></span>
+          </a>
+          <p>The essential toolkit for KL University students &mdash; mess menus, cabins, calculators, transport and more, in one place.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Campus</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/mess.html">Mess Menu</a></li>
+            <li><a href="../pages/cabin.html">Faculty Cabins</a></li>
+            <li><a href="../pages/calculator.html">GPA Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="../pages/holidays.html">Holidays</a></li>
+            <li><a href="../pages/map.html">Campus Map</a></li>
+            <li><a href="../pages/transport.html">Transport</a></li>
+            <li><a href="../assets/downloads/KLU-ONE.apk" download>Android App</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Portals</h2>
+          <ul>
+            <li><a href="https://newerp.kluniversity.in/" target="_blank" rel="noopener noreferrer">ERP</a></li>
+            <li><a href="https://lms.kluniversity.in/login/index.php" target="_blank" rel="noopener noreferrer">LMS</a></li>
+            <li><a href="https://academics.klef.in/klef" target="_blank" rel="noopener noreferrer">Academics</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024&ndash;2026 <strong>KLU ONE</strong> &middot; Evolved in 2024 &bull; Solving for students &bull; Open to ideas</p>
+        <p>Built by <strong>Mallampati Sumanth</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <a href="https://newerp.kluniversity.in/" data-nav="erp" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-graduate" aria-hidden="true"></i><span>ERP</span><span class="sr-only"> (opens in new tab)</span></a>
+    <a href="https://lms.kluniversity.in/login/index.php" data-nav="lms" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open" aria-hidden="true"></i><span>LMS</span><span class="sr-only"> (opens in new tab)</span></a>
+    <a href="../index.html" data-nav="home"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a>
+    <a href="../pages/cabin.html" data-nav="cabin"><i class="fas fa-door-open" aria-hidden="true"></i><span>Cabin</span></a>
+    <a href="../pages/calculator.html" data-nav="calculator" aria-current="page"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculator</span></a>
+  </nav>
+
+  <script src="../js/navbar.js" defer></script>
+  <script src="../js/calculator.js" defer></script>
+</body>
+</html>
