@@ -64,7 +64,7 @@
       "name": "KLU ONE",
       "operatingSystem": "Android",
       "applicationCategory": "EducationalApplication",
-      "downloadUrl": "https://mallampati-sumanth.github.io/KLU-ONE/assets/downloads/KLU-ONE.apk",
+      "downloadUrl": "https://github.com/mallampati-sumanth/KLU-ONE/releases/latest/download/KLU-ONE.apk",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -79,7 +79,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" type="image/png" href="assets/images/kluonelogo">
-  <link rel="apple-touch-icon" href="assets/images/kluonelogo">
+  <link rel="apple-touch-icon" href="assets/images/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,7 +129,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="apk-btn" href="assets/downloads/KLU-ONE.apk" download>
+        <a class="apk-btn" href="https://github.com/mallampati-sumanth/KLU-ONE/releases/latest/download/KLU-ONE.apk" rel="noopener">
           <i class="fas fa-download" aria-hidden="true"></i>
           <span class="btn-label">Get APK</span>
         </a>
@@ -167,10 +168,11 @@
       <a href="https://academics.klef.in/klef" data-nav="academics" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Academics<i class="fas fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i><span class="sr-only">(opens in new tab)</span></a>
     </nav>
     <div class="drawer__cta">
-      <a class="apk-btn" href="assets/downloads/KLU-ONE.apk" download>
+      <a class="apk-btn" href="https://github.com/mallampati-sumanth/KLU-ONE/releases/latest/download/KLU-ONE.apk" rel="noopener">
         <i class="fas fa-download" aria-hidden="true"></i>
         <span class="btn-label">Download Android APK</span>
       </a>
+      <p class="apk-count" data-apk-count hidden></p>
     </div>
   </aside>
 
@@ -184,12 +186,13 @@
           <h1 id="hero-title">Campus life, sorted in <span class="hero__accent">ONE</span> place.</h1>
           <p class="hero__lead">Mess menus, faculty cabins, GPA &amp; attendance calculators, bus routes, holidays and the campus map &mdash; built for your phone.</p>
           <div class="hero__actions">
-            <a class="apk-btn apk-btn--lg" href="assets/downloads/KLU-ONE.apk" download>
+            <a class="apk-btn apk-btn--lg" href="https://github.com/mallampati-sumanth/KLU-ONE/releases/latest/download/KLU-ONE.apk" rel="noopener">
               <i class="fas fa-download" aria-hidden="true"></i>
               <span class="btn-label">Download Android App</span>
             </a>
             <a class="btn btn-secondary" href="#tools">Explore tools <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
           </div>
+          <p class="apk-count" data-apk-count hidden></p>
           <ul class="hero__stats" aria-label="Highlights">
             <li><strong>10K+</strong><span>Students</span></li>
             <li><strong>6+</strong><span>Student tools</span></li>
@@ -326,10 +329,11 @@
             <p>One tap to mess menus, cabins and calculators &mdash; right from your home screen.</p>
           </div>
         </div>
-        <a class="apk-btn apk-btn--light" href="assets/downloads/KLU-ONE.apk" download>
+        <a class="apk-btn apk-btn--light" href="https://github.com/mallampati-sumanth/KLU-ONE/releases/latest/download/KLU-ONE.apk" rel="noopener">
           <i class="fas fa-download" aria-hidden="true"></i>
           <span class="btn-label">Download APK</span>
         </a>
+        <p class="apk-count apk-count--light" data-apk-count hidden></p>
       </section>
 
       <!-- About -->
@@ -411,7 +415,7 @@
             <li><a href="pages/holidays.html">Holidays</a></li>
             <li><a href="pages/map.html">Campus Map</a></li>
             <li><a href="pages/transport.html">Transport</a></li>
-            <li><a href="assets/downloads/KLU-ONE.apk" download>Android App</a></li>
+            <li><a href="https://github.com/mallampati-sumanth/KLU-ONE/releases/latest/download/KLU-ONE.apk" rel="noopener">Android App</a></li>
           </ul>
         </div>
         <div class="footer-col">

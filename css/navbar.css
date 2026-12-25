@@ -351,3 +351,11 @@ body.has-bottom-nav { padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bott
   .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: var(--s-8); }
   .footer-about { grid-column: auto; }
 }
+
+/* Live APK download count (filled by navbar.js from GitHub Releases) */
+.apk-count { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s-3); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
+.apk-count i { color: var(--success); }
+.drawer__cta .apk-count { display: flex; justify-content: center; width: 100%; }
+.apk-count--light { color: rgba(255, 255, 255, 0.92); margin-top: 0; }
+.apk-count--light i { color: #fff; }
+.apk-count[hidden] { display: none !important; }

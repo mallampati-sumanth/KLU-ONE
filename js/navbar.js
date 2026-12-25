@@ -172,7 +172,44 @@
     });
   }
 
-  function boot() { init(); initAnalytics(); }
+  // ---- Live APK download count from GitHub Releases --------------------------
+  // Sums download_count of every .apk asset across all releases; cached for 1 hour.
+  function initApkCount() {
+    var targets = document.querySelectorAll('[data-apk-count]');
+    if (!targets.length || !window.fetch) return;
+    var KEY = 'kluone-apk-downloads';
+    var TTL = 60 * 60 * 1000;
+
+    function render(total) {
+      if (!(total > 0)) return;
+      var text = total.toLocaleString('en-IN') + ' app download' + (total === 1 ? '' : 's');
+      targets.forEach(function (el) {
+        el.innerHTML = '<i class="fas fa-circle-down" aria-hidden="true"></i> ';
+        el.appendChild(document.createTextNode(text));
+        el.hidden = false;
+      });
+    }
+
+    try {
+      var cached = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (cached && Date.now() - cached.t < TTL) { render(cached.n); return; }
+      if (cached) render(cached.n);
+    } catch (e) { /* storage unavailable */ }
+
+    fetch('https://api.github.com/repos/mallampati-sumanth/KLU-ONE/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (releases) {
+        var total = 0;
+        releases.forEach(function (rel) {
+          (rel.assets || []).forEach(function (a) { if (/\.apk$/i.test(a.name)) total += a.download_count || 0; });
+        });
+        try { localStorage.setItem(KEY, JSON.stringify({ n: total, t: Date.now() })); } catch (e) { /* ignore */ }
+        render(total);
+      })
+      .catch(function () { /* keep the count hidden if GitHub is unreachable */ });
+  }
+
+  function boot() { init(); initAnalytics(); initApkCount(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
