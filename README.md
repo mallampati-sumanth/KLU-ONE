@@ -122,7 +122,7 @@ pages/              Mess, cabin, calculator, transport, map, holidays, and login
 css/                Shared and page-specific stylesheets
 js/                 Shared and page-specific scripts
 assets/images/      Logos and image assets
-assets/downloads/   Android APK downloads
+manifest.webmanifest Install-as-app manifest (icons in assets/images/icons/)
 data/               Dynamic JSON data (data/updates.json feeds "Latest updates" on the home page)
 admin/              Decap CMS configuration
 sw.js               Progressive web app service worker (network-first for pages/CSS/JS, cache-first for images)
